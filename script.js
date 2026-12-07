@@ -29,7 +29,7 @@ const revealObserver = new IntersectionObserver((entries) => {
     entry.target.classList.add('is-visible');
     revealObserver.unobserve(entry.target);
   });
-}, { threshold: 0.05, rootMargin: '0px 0px 80px 0px' });
+}, { threshold: 0.05, rootMargin: '0px 0px 140px 0px' });
 
 document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 

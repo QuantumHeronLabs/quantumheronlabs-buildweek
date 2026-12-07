@@ -59,7 +59,7 @@ svg { display: block; }
 .menu-button { display: none; width: 48px; height: 48px; padding: 12px; border: 0; background: transparent; }
 .menu-button > span:not(.sr-only) { display: block; height: 2px; margin: 5px 0; background: var(--ink); }
 
-.hero { position: relative; min-height: 860px; display: grid; grid-template-columns: minmax(0, .95fr) minmax(480px, 1.05fr); gap: 6vw; align-items: center; padding: 148px 6vw 80px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero { position: relative; min-height: 800px; display: grid; grid-template-columns: minmax(0, .95fr) minmax(480px, 1.05fr); gap: 6vw; align-items: center; padding: 148px 6vw 80px; overflow: hidden; border-bottom: 1px solid var(--line); }
 .hero-grid { position: absolute; inset: 0; pointer-events: none; opacity: .55; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 72px 72px; mask-image: linear-gradient(to bottom, #000 0%, transparent 82%); }
 .hero::after { content: ''; position: absolute; width: 520px; height: 520px; right: 15%; top: 13%; border-radius: 50%; border: 1px solid rgba(214,214,201,.16); box-shadow: 0 0 0 80px rgba(214,214,201,.03), 0 0 0 160px rgba(214,214,201,.02); pointer-events: none; }
 .hero-copy, .loop-stage { position: relative; z-index: 2; }
@@ -339,7 +339,7 @@ footer nav a, footer nav span { padding-inline: 10px; }
 a.text-cta[href^="mailto:"], .email-hint a.email-cta { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; padding: 12px 14px; }
 .problem-rail p a, a.text-link { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; padding: 12px; }
 
-.reveal { opacity: .3; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.reveal { opacity: .3; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 1100px) {
@@ -374,9 +374,9 @@ a.text-cta[href^="mailto:"], .email-hint a.email-cta { display: inline-flex; ali
   .loop-node { grid-template-columns: 26px 1fr; }
   .node-tag { display: none; }
   .stage-window { box-shadow: 10px 10px 0 var(--deep); }
-  .section-pad { padding: 82px 20px; }
+  .section-pad { padding: 76px 20px; }
   .legal { padding: 120px 20px 64px; }
-  .section-label { margin-bottom: 56px; }
+  .section-label { margin-bottom: 48px; }
   .problem-rail, .principles, .tool-notes { grid-template-columns: 1fr; }
   .problem-rail article, .principles article, .tool-notes article { min-height: auto; border-right: 0; border-bottom: 1px solid var(--ink); }
   .principles article, .tool-notes article { border-bottom-color: var(--dark-line); }
