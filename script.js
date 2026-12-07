@@ -294,4 +294,15 @@ if (contactModal) {
   contactModal.addEventListener('click', (event) => {
     if (event.target === contactModal) contactModal.close();
   });
+  // Focus wrap: keep Tab cycling inside the dialog (the native cycle
+  // drops one stop to <body> per loop in Chromium).
+  contactModal.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const focusables = [...contactModal.querySelectorAll('a[href], button:not([disabled])')]
+      .filter((el) => el.offsetParent !== null || el === document.activeElement);
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
 }

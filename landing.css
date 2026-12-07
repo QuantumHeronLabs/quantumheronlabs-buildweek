@@ -54,10 +54,12 @@
 .pilot-proof li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
 .aside-link { margin: 16px 0 10px; }
 .aside-link a, .text-cta { color: var(--ink); font-weight: 700; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+a.text-cta[href^="#"] { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 2px; }
 .pilot-brief { margin-top: 34px; border: 1px solid var(--line); padding: 26px; display: grid; gap: 10px; }
 .pilot-brief h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.4vw, 32px); }
 .pilot-brief .brief-intro { margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
 .pilot-brief label { font-size: 13px; font-weight: 700; margin-top: 8px; }
+.pilot-brief input { min-height: 48px; }
 .pilot-brief input, .pilot-brief textarea { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--line); background: var(--paper-deep); color: var(--ink); font: inherit; font-size: 14px; }
 .pilot-brief button { justify-self: start; margin-top: 12px; cursor: pointer; }
 .pilot-brief .brief-alt { margin: 6px 0 0; font-size: 13px; color: var(--ink-mute); }
@@ -80,7 +82,8 @@
 .pillar-points { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .pillar-points li { border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
 .pillar-cta { margin-top: 30px; }
-.pillar-card .pillar-tag { margin: 16px 0 0; font-size: 13px; color: var(--ink-mute); }
+.pillar-card .pillar-tag { margin: 16px 0 0; font-size: 13px; color: var(--ink-soft); }
+.pillar-card h2 em { color: var(--orange-hi); }
 .pillar-card--platform { padding: clamp(24px, 3.5vw, 40px); }
 .pillar-card--platform h2 { font-size: clamp(30px, 3.4vw, 44px); }
 .doors-strip .hire-lede a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -119,7 +122,7 @@
 .scroll-hint .hint-arrow { display: inline-block; font-size: 16px; color: var(--lime); animation: hint-nudge 1.6s ease-in-out infinite; }
 @keyframes hint-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
 .track-arrows { display: inline-flex; gap: 10px; }
-.track-arrow { width: 46px; height: 46px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 18px; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+.track-arrow { width: 48px; height: 48px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 18px; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
 .track-arrow:hover { background: var(--ink); color: var(--paper); }
 .track-arrow:disabled { opacity: .3; cursor: default; }
 .track-arrow:disabled:hover { background: transparent; color: var(--ink); }
@@ -142,7 +145,7 @@
 body.has-pillnav { padding-bottom: 96px; }
 .pillnav { position: fixed; z-index: 120; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 20px); overflow-x: auto; padding: 7px; background: rgba(16,25,30,.92); border: 1px solid var(--line); border-radius: 999px; backdrop-filter: blur(14px); box-shadow: 0 12px 34px rgba(0,0,0,.45); scrollbar-width: none; }
 .pillnav::-webkit-scrollbar { display: none; }
-.pillnav .pill { flex: 0 0 auto; padding: 10px 16px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--ink-soft); font-size: 13px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.pillnav .pill { flex: 0 0 auto; min-height: 48px; display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--ink-soft); font-size: 13px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
 .pillnav .pill:hover { color: var(--ink); border-color: var(--line); }
 .pillnav .pill.is-active, .pillnav .pill[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .pillnav .pill-contact { background: var(--lime); color: var(--on-accent); border-color: var(--lime); }
@@ -163,7 +166,7 @@ body.has-pillnav { padding-bottom: 96px; }
 .contact-close:hover { color: var(--ink); }
 @media (max-width: 560px) {
   .pillnav { gap: 2px; padding: 5px; }
-  .pillnav .pill { padding: 9px 8px; font-size: 11.5px; }
+  .pillnav .pill { padding: 12px 10px; font-size: 12px; min-height: 48px; }
 }
 
 /* Cards-only landing (2026-12-01, Chris's direction): the root page IS

@@ -13,6 +13,7 @@
   --ink-mute: #8b9b98;
   --lime: #d7b37c;
   --orange: #c4866e;
+  --orange-hi: #d0927a;
   --sky: #9cb9c7;
   --line: rgba(214, 214, 201, 0.16);
   --dark-line: rgba(214, 214, 201, 0.14);
@@ -37,7 +38,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 svg { display: block; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.skip-link { position: fixed; z-index: 1000; top: -100px; left: 10px; padding: 10px 14px; color: var(--paper); background: var(--ink); }
+.skip-link { position: fixed; z-index: 1000; top: -100px; left: 10px; padding: 12px 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center; color: var(--paper); background: var(--ink); }
 .skip-link:focus { top: 10px; }
 
 .site-header { position: fixed; z-index: 100; top: 0; left: 0; right: 0; height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 4vw; background: rgba(23,35,41,.96); border-bottom: 1px solid transparent; backdrop-filter: blur(20px); transition: height .25s ease, transform .3s ease, border-color .25s ease; }
@@ -55,7 +56,7 @@ svg { display: block; }
 .site-nav > a:hover::after { right: 0; }
 .nav-cta { padding: 12px 17px; color: var(--paper); background: var(--ink); border: 1px solid var(--ink); transition: color .2s, background .2s; }
 .nav-cta:hover { color: var(--on-accent); background: var(--lime); }
-.menu-button { display: none; width: 44px; height: 44px; padding: 10px; border: 0; background: transparent; }
+.menu-button { display: none; width: 48px; height: 48px; padding: 12px; border: 0; background: transparent; }
 .menu-button > span:not(.sr-only) { display: block; height: 2px; margin: 5px 0; background: var(--ink); }
 
 .hero { position: relative; min-height: 860px; display: grid; grid-template-columns: minmax(0, .95fr) minmax(480px, 1.05fr); gap: 6vw; align-items: center; padding: 148px 6vw 80px; overflow: hidden; border-bottom: 1px solid var(--line); }
