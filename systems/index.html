@@ -67,12 +67,47 @@
       </section>
 
       <section class="hire section-pad">
-        <div class="section-label reveal"><span>03</span> HOW THE ESTATE IS GOVERNED</div>
+        <div class="section-label reveal"><span>03</span> THE ARCHITECTURE &middot; EIGHT LAYERS</div>
+        <div class="reveal">
+          <p class="hire-lede">A concise, sanitized presentation &mdash; architectural contracts and observed behavior, not implementation detail. Models and products change; these layers are the stable shape.</p>
+          <table class="cap-table">
+            <tr><th>Layer</th><th>Contract</th></tr>
+            <tr><td><b>1 &middot; Human intent &amp; authority</b></td><td><p>Every line of work originates with a person. Consequential action classes are defined in advance and reserved for human decision.</p></td></tr>
+            <tr><td><b>2 &middot; Experience surfaces</b></td><td><p>Phones, tablets, TVs, voice and web surfaces present the same underlying state &mdash; one home per fact, glanceable at distance where the surface demands it.</p></td></tr>
+            <tr><td><b>3 &middot; Context &amp; continuity</b></td><td><p>Memory, records and session state persist across conversations and devices, so work resumes instead of restarting &mdash; with provenance for where each fact came from.</p></td></tr>
+            <tr><td><b>4 &middot; Task orchestration</b></td><td><p>Work is decomposed into durable tasks on an append-only ledger (the pattern published as Task Fabric): a crashed or interrupted task resumes from its record, never from a guess.</p></td></tr>
+            <tr><td><b>5 &middot; Governance &amp; policy</b></td><td><p>Gate classes separate what runs automatically, what runs inside a standing envelope, and what waits for a per-item human decision. Budgets and permissions are enforced at this layer, not requested politely at the next.</p></td></tr>
+            <tr><td><b>6 &middot; Model &amp; tool execution</b></td><td><p>Models are routed per task through governed routing; tools act through scoped, expiring permissions. A budget refusal stops the work and says why.</p></td></tr>
+            <tr><td><b>7 &middot; Verification &amp; receipts</b></td><td><p>Claims about state are checked against the served system itself &mdash; bytes, rendered output, device state &mdash; and recorded as receipts a second reader can re-derive.</p></td></tr>
+            <tr><td><b>8 &middot; Infrastructure</b></td><td><p>A sovereign local core, owned outright; rented capacity kept portable and replaceable. Nothing load-bearing depends on a single vendor remaining friendly.</p></td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="hire section-pad">
+        <div class="section-label reveal"><span>04</span> ONE EXECUTION, END TO END &middot; ILLUSTRATIVE TRACE</div>
+        <div class="reveal">
+          <p class="hire-lede">The trace below is <b>illustrative</b> &mdash; a representative walk through the layers above, labeled as a conceptual example rather than a captured log, because the estate&rsquo;s real traces contain private operational detail. Each step names the layer that owns it and the record it leaves.</p>
+          <ol class="trace-list">
+            <li><b>REQUEST</b><p>A person asks, in plain language, for a multi-step job with a spending limit. Layer 1 records the request and its limit as the governing instruction.</p></li>
+            <li><b>TASK CREATION</b><p>Layer 4 opens a task on the ledger with a sequence number; the plan and its steps are written before anything executes.</p></li>
+            <li><b>POLICY CHECK</b><p>Layer 5 classifies each step: read-only steps proceed; a step that sends, spends or publishes is classified as requiring a human decision and is staged, not run.</p></li>
+            <li><b>ROUTING &amp; BUDGET</b><p>Layer 6 selects a model per step under the task&rsquo;s budget. If the budget is exhausted mid-job, execution refuses and records the refusal &mdash; no silent downgrade to a cheaper model.</p></li>
+            <li><b>EXECUTION</b><p>Steps run; each state transition is appended to the ledger as it happens, so an interruption leaves a resumable record.</p></li>
+            <li><b>HUMAN APPROVAL</b><p>The staged consequential step arrives to the person as a request carrying its exact payload. The decision is addressed to that request; the first decision wins, and the step runs only on approval.</p></li>
+            <li><b>VERIFICATION</b><p>Layer 7 checks the result against the real system &mdash; the served page, the sent record, the device state &mdash; not against the worker&rsquo;s own report.</p></li>
+            <li><b>RECEIPT</b><p>The task closes with a receipt: what was asked, what ran, what was decided, what it cost, and what was verified. The receipt, not the chat, is the record.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="hire section-pad">
+        <div class="section-label reveal"><span>05</span> HOW THE ESTATE IS GOVERNED</div>
         <div class="hire-grid">
           <div class="reveal">
             <p class="kicker">HUMAN CONTROL &middot; BY DESIGN</p>
             <h2>Governed, <em>not autonomous-by-default.</em></h2>
-            <p class="hire-lede">The estate runs agents daily, and every consequential action passes a human gate. That discipline &mdash; learned operating real systems in a real household &mdash; is the same discipline QHL sells on the <a href="../build/">Build</a> page.</p>
+            <p class="hire-lede">The estate runs agents daily, and defined consequential action classes pass a human gate before they run. That discipline &mdash; learned operating real systems in a real household &mdash; is the same discipline QHL sells on the <a href="../build/">Build</a> page. The table below scopes the estate&rsquo;s own claims about itself, because an identity worth having is one that survives its own audit.</p>
           </div>
           <ul class="hire-services reveal">
             <li><b>Approvals with payloads</b><p>Consequential actions arrive as inspectable requests naming exactly what will run; a human decision is addressed to the original request, and the first decision wins.</p></li>
@@ -80,6 +115,16 @@
             <li><b>Receipts and provenance</b><p>Work is recorded on append-only ledgers, so what an agent did can be reconstructed and checked after the fact.</p></li>
             <li><b>Deployed means verified</b><p>Merged, deployed, live, installed and confirmed are kept as distinct states, each proven against the served system &mdash; never asserted from a green check alone.</p></li>
           </ul>
+        </div>
+        <div class="reveal">
+          <p class="kicker">THE ESTATE&rsquo;S CLAIMS ABOUT ITSELF &middot; SCOPED</p>
+          <table class="cap-table">
+            <tr><th>Claim</th><th>Status</th></tr>
+            <tr><td><b>Consequential actions pass a human gate</b></td><td><p><b>Implemented enforcement</b> for defined action classes (sends, spends, publishes, installs). Known exception: read-only and purely internal automations run unattended by design; the gate covers consequence, not activity.</p></td></tr>
+            <tr><td><b>Receipts for everything</b></td><td><p><b>Implemented</b> for governed task execution and approvals. Not literally every process in the estate emits a receipt; the claim scopes to governed work, and this page now says so.</p></td></tr>
+            <tr><td><b>No silent substitutions</b></td><td><p><b>Implemented</b> in governed model routing: a budget refusal stops and reports. Coverage outside the governed router is an intended invariant, not yet a verified one.</p></td></tr>
+            <tr><td><b>Deployed means verified</b></td><td><p><b>Working discipline, verified per deployment</b> on served bytes for QHL&rsquo;s own web and service deploys. A discipline with a strong record &mdash; not a formal proof, and not claimed as one.</p></td></tr>
+          </table>
         </div>
       </section>
 
