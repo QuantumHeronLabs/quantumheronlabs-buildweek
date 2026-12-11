@@ -21,7 +21,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 
 const ASSET_VERSIONS = {
-  "styles.css": "20261126a",
+  "styles.css": "20261211b",
   "landing.css": "20261203a",
   "border-beam.css": "20261115a",
   "script.js": "20261211a",
