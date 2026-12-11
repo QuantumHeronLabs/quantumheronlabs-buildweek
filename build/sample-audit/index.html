@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172329" />
+    <title>Sample AI Reliability Audit — Quantum Heron Labs</title>
+    <meta name="description" content="A sanitized sample AI Reliability Audit performed on QHL's own agent infrastructure: retry-storm, upstream terms change, shared budget contention and allowlist drift findings, with severity, evidence, remediation and limitations." />
+    <link rel="canonical" href="https://quantumheronlabs.com/build/sample-audit/" />
+    <link rel="icon" href="../../favicon.png?v=20261122a" type="image/png" />
+    <link rel="icon" href="../../favicon.ico?v=20261122a" sizes="any" />
+    <link rel="apple-touch-icon" href="../../assets/brand/icon-192.png?v=20261122a" />
+    <link rel="stylesheet" href="../../styles.css?v=20261126a" />
+    <link rel="stylesheet" href="../../landing.css?v=20261203a" />
+    <link rel="stylesheet" href="../../border-beam.css?v=20261115a" />
+    <link rel="stylesheet" href="../../assets/qhl-v2.css?v=20261210a" />
+    <script src="../../heron-mascot.js?v=20260720d" defer></script>
+    <script src="../../heron-particles.js?v=20261110c" defer></script>
+    <script src="../../script.js?v=20261203a" defer></script>
+  </head>
+  <body id="top" class="has-pillnav">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="../../" aria-label="Quantum Heron Labs home">
+        <span class="brand-mark" aria-hidden="true"><img src="../../assets/brand/qhl-mark-512.png" alt=""></span>
+        <span><strong>Quantum Heron Labs</strong></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
+        <span></span><span></span><span></span><span class="sr-only">Open menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary" data-nav>
+        <a href="../../build/" aria-current="page">Build</a>
+        <a href="../../systems/">Systems</a>
+        <a href="../../work/">Work</a>
+        <a href="../../community/">Community</a>
+        <a href="../../learn/">Learn</a>
+        <a href="../../research/">Research</a>
+        <a href="../../about/">About</a>
+        <a href="../../now/">Now</a>
+        <a class="nav-cta" href="../../contact/">Start a conversation <span>&nearr;</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hire section-pad">
+        <div class="section-label reveal"><span>01</span> BUILD &middot; SAMPLE DELIVERABLE</div>
+        <div class="reveal">
+          <p class="kicker">SANITIZED SAMPLE &middot; NOT A CLIENT ENGAGEMENT</p>
+          <h1>Sample AI Reliability Audit. <em>QHL&rsquo;s own infrastructure, audited.</em></h1>
+          <p class="hire-lede">This is a real audit, performed on a bounded component of QHL&rsquo;s own agent infrastructure &mdash; the model-routing and spend-governance layer of the Heron Estate &mdash; and sanitized for publication: no client data, no credentials, no internal endpoints. It exists so a prospective client can inspect the deliverable before requesting one. Findings are stated as observed in December 2026; severities reflect consequence to a small operator, not to an enterprise.</p>
+        </div>
+      </section>
+      <section class="hire section-pad">
+        <div class="section-label reveal"><span>02</span> FINDINGS</div>
+        <div class="reveal">
+          <table class="cap-table">
+            <tr><th>Finding</th><th>Severity &middot; evidence &middot; status</th></tr>
+            <tr><td><b>F1 &middot; Silent retry storm in spend reconciliation</b></td><td><p><b>High.</b> The reconciliation outbox retried unverified spend records indefinitely, generating repeated upstream calls and log volume that masked real errors. Evidence: server logs over several days. <b>Status: fixed and verified</b> &mdash; unverified records are now skipped and records older than 7 days are dead-lettered; zero storm lines observed since the fix was deployed.</p></td></tr>
+            <tr><td><b>F2 &middot; Upstream model silently changed terms</b></td><td><p><b>Medium.</b> A free-tier model included in production routing combinations became paid upstream without notice; dependent routes began failing and risking unplanned spend. Evidence: routing catalog vs. upstream behavior. <b>Status: fixed</b> &mdash; the model was retired from all combinations and allowlists; the class of failure (upstream terms changing silently) is the durable lesson, addressed in the remediation plan.</p></td></tr>
+            <tr><td><b>F3 &middot; Shared budget pool creates structural contention</b></td><td><p><b>Medium.</b> One daily free-tier cap is shared across every governed routing combination plus a health-check that runs every five minutes, so routine monitoring competes with real work for the same budget. Evidence: usage accounting. <b>Status: identified; remediation is an ownership decision</b> (separate the health-check budget, add a paid lane, or accept the contention) &mdash; an audit reports this class of finding rather than silently choosing.</p></td></tr>
+            <tr><td><b>F4 &middot; Allowlist drift after model retirements</b></td><td><p><b>Low.</b> Retired models remained present in governance allowlists until a drift audit removed them &mdash; harmless here, but drift between what a policy intends and what it contains is how F2-class failures start. <b>Status: fixed</b>; a recurring drift check is recommended.</p></td></tr>
+          </table>
+        </div>
+      </section>
+      <section class="hire section-pad">
+        <div class="section-label reveal"><span>03</span> THE REST OF THE DELIVERABLE</div>
+        <div class="hire-grid">
+          <div class="reveal">
+            <p class="kicker">STRUCTURE OF EVERY AUDIT</p>
+            <h2>What a client <em>receives.</em></h2>
+            <p class="hire-lede">Executive summary &middot; system scope &middot; reproducible failure modes &middot; severity and consequence &middot; cost and resource inefficiencies where measurable &middot; verification and permission gaps &middot; prioritized remediation &middot; acceptance criteria &middot; limitations of the assessment.</p>
+          </div>
+          <ul class="hire-services reveal">
+            <li><b>Prioritized remediation (from this sample)</b><p>1. Dead-letter unverified reconciliation records (done). 2. Alert on upstream model-term changes before routes fail. 3. Separate monitoring traffic from the work budget. 4. Schedule the drift check.</p></li>
+            <li><b>Acceptance criteria for the audit itself</b><p>Every finding reproduces from the evidence cited, or is labeled as reported rather than reproduced. Costs are stated only where measured. Anything not examined is listed as not examined.</p></li>
+            <li><b>Limitations of this sample</b><p>Point-in-time (December 2026). One bounded component of the auditor&rsquo;s own infrastructure &mdash; chosen because its evidence can be published, which a client&rsquo;s cannot. Sanitization removes operational detail a real client report would contain for the client&rsquo;s own reviewers.</p></li>
+          </ul>
+        </div>
+        <div class="hire-cta reveal">
+          <a class="text-cta" href="mailto:chris@quantumheronlabs.com?subject=%5BAudit%5D%20Reliability%20audit%20request">Request a reliability audit for your system &darr;</a>
+          <span class="hire-note">2&ndash;3 WORKING DAYS &middot; FIXED SCOPE &middot; ASSESSMENT AND PLAN</span>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-mark">Quantum Heron Labs &middot; 2026 &middot; BUILD 2026.12.10.1</div>
+      <div><b>Quantum Heron Labs</b><p>Intelligence into human capability &mdash; Woodruff, South Carolina.</p></div>
+      <nav aria-label="Footer"><a href="../../build/">Build</a> <a href="../../systems/">Systems</a> <a href="../../work/">Work</a> <a href="../../community/">Community</a> <a href="../../learn/">Learn</a> <a href="../../research/">Research</a> <a href="../../about/">About</a> <a href="../../now/">Now</a><a href="../../contact/">Contact</a><a href="mailto:chris@quantumheronlabs.com">chris@quantumheronlabs.com</a><a href="../../privacy/">Privacy</a><a href="#top">Top &uarr;</a></nav>
+    </footer>
+
+    <nav class="pillnav" aria-label="Sections" data-pillnav>
+      <a class="pill" href="../../" data-pill="home">Home</a>
+      <a class="pill" href="../../build/" data-pill="build" aria-current="page">Build</a>
+      <a class="pill" href="../../systems/" data-pill="systems">Systems</a>
+      <a class="pill" href="../../work/" data-pill="work">Work</a>
+      <a class="pill" href="../../community/" data-pill="community">Community</a>
+      <a class="pill" href="../../learn/" data-pill="learn">Learn</a>
+      <button class="pill pill-contact" type="button" data-contact-open>Contact</button>
+    </nav>
+    <dialog class="contact-modal" data-contact-modal aria-labelledby="contact-title">
+      <div class="contact-card">
+        <button class="contact-close" type="button" data-contact-close aria-label="Close contact panel">&times;</button>
+        <p class="kicker">START A CONVERSATION</p>
+        <h2 id="contact-title">One email. <em>Four pillars.</em></h2>
+        <p class="contact-email"><a href="mailto:chris@quantumheronlabs.com">chris@quantumheronlabs.com</a></p>
+        <p class="contact-note">Chris Burt &middot; Quantum Heron Labs LLC &middot; Woodruff, South Carolina. I read every email myself and reply personally. No form, no newsletter, nothing stored on this site &mdash; put the path in the subject line, or see the <a href="../../contact/">contact page</a>:</p>
+        <div class="contact-tags">
+          <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BBuild%5D%20">[Build] <span>commercial work &nearr;</span></a>
+          <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BCommunity%5D%20">[Community] <span>Upstate businesses &nearr;</span></a>
+          <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BLearn%5D%20">[Learn] <span>families &amp; educators &nearr;</span></a>
+          <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BResearch%5D%20">[Research] <span>notes &amp; collaboration &nearr;</span></a>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
