@@ -3,24 +3,33 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// validate-site.mjs — root + platform release checks.
-// Rewritten 2026-11-10 (platform modernization): the previous version read
-// only the root page and asserted July 2026 Build Week content on it
-// (judge mode, guided context handoffs, July capture manifests), so it
-// failed on the contracting root and never opened platform/index.html at
-// all. This version checks each page for what that page is supposed to be:
-//   root     = the contracting headline (services, pilot, proof)
-//   platform = the ancillary showcase (honest status lines, no false
-//              LIVE claims, no judge funnel, demos with sample data,
-//              and a contracting close back to /#services and /#pilot)
-// It also acts as the root+platform shared-file regression check: both
-// pages are parsed and must carry the current cache-bust version, so an
-// edit to shared files (styles.css, script.js, …) that breaks either
-// page fails here.
+// validate-site.mjs — institutional release contracts.
+// Rewritten 2026-12-11 for the QHL institutional restructure. The previous
+// version enforced the December three-door architecture (router root,
+// Contracting/Community/Education pillars); those pages are now redirect
+// stubs and case study, and the contracts below describe the site as it
+// is: an institutional homepage, four pillars (Build, Community, Learn,
+// Systems), an evidence record (Work), Research Notes, About, Now,
+// Contact, a sanitized sample audit, and the Palmetteaux case study.
+// Preserved from the previous version: structural balance, duplicate-ID,
+// no-inline-style (live CSP), platform-exclusion, BorderBeam carrier,
+// feed capture-manifest hash, Dockerfile allowlist and sitemap checks —
+// extended so every public page must be in the production image and
+// every sitemap route must resolve to a served page identity.
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
-const CACHE_BUST = "20261110c";
+
+const ASSET_VERSIONS = {
+  "styles.css": "20261126a",
+  "landing.css": "20261203a",
+  "border-beam.css": "20261115a",
+  "script.js": "20261211a",
+  "heron-mascot.js": "20260720d",
+  "heron-particles.js": "20261110c",
+  "qhl-v2.css": "20261211a",
+  "privacy.css": "20261110c",
+};
 
 async function load(rel) {
   try {
@@ -48,53 +57,231 @@ function mustExclude(label, html, needle, why) {
   if (html.includes(needle)) errors.push(`${label}: forbidden ${why} present (found: ${needle})`);
 }
 
-// ---------------------------------------------------------------- root
-const home = await load("index.html");
-structuralChecks("root", home);
+function assetVersionChecks(label, html) {
+  for (const m of html.matchAll(/(styles|landing|border-beam|script|heron-mascot|heron-particles|qhl-v2|privacy)\.(css|js)\?v=([0-9a-z]+)/g)) {
+    const file = `${m[1]}.${m[2]}`;
+    if (ASSET_VERSIONS[file] && m[3] !== ASSET_VERSIONS[file]) {
+      errors.push(`${label}: stale cache-bust for ${file}: found ${m[3]}, expected ${ASSET_VERSIONS[file]}`);
+    }
+  }
+}
+
+function canonicalOf(html) {
+  const m = html.match(/<link rel="canonical" href="([^"]+)"/);
+  return m ? m[1] : null;
+}
+
+// ------------------------------------------------------------ page table
+// label, file, expected canonical, H1 fragment (null = legacy page, skip)
+const PAGES = [
+  ["root", "index.html", "https://quantumheronlabs.com/", "Intelligence into"],
+  ["build", "build/index.html", "https://quantumheronlabs.com/build/", "dependable in production"],
+  ["sample-audit", "build/sample-audit/index.html", "https://quantumheronlabs.com/build/sample-audit/", "Sample AI Reliability Audit"],
+  ["systems", "systems/index.html", "https://quantumheronlabs.com/systems/", "persistent infrastructure"],
+  ["work", "work/index.html", "https://quantumheronlabs.com/work/", "actually accomplished"],
+  ["community", "community/index.html", "https://quantumheronlabs.com/community/", "Upstate small businesses"],
+  ["learn", "learn/index.html", "https://quantumheronlabs.com/learn/", "genuine capability"],
+  ["research", "research/index.html", "https://quantumheronlabs.com/research/", "technical essays"],
+  ["note-002", "research/002-teaching-what-is-already-known/index.html", "https://quantumheronlabs.com/research/002-teaching-what-is-already-known/", "already known"],
+  ["about", "about/index.html", "https://quantumheronlabs.com/about/", "Intelligence into human capability"],
+  ["now", "now/index.html", "https://quantumheronlabs.com/now/", "directed now"],
+  ["contact", "contact/index.html", "https://quantumheronlabs.com/contact/", "Start a conversation"],
+];
+
+const html = {};
+for (const [label, file, canonical, h1frag] of PAGES) {
+  const page = await load(file);
+  html[label] = page;
+  structuralChecks(label, page);
+  assetVersionChecks(label, page);
+  if (!/<title>[^<]*Quantum Heron Labs/.test(page)) errors.push(`${label}: title missing or off-brand`);
+  if (canonicalOf(page) !== canonical) errors.push(`${label}: canonical is ${canonicalOf(page)}, expected ${canonical}`);
+  const h1s = [...page.matchAll(/<h1>([\s\S]*?)<\/h1>/g)];
+  if (h1s.length !== 1) errors.push(`${label}: expected exactly one H1, found ${h1s.length}`);
+  else if (!h1s[0][1].includes(h1frag)) errors.push(`${label}: H1 does not carry its page identity (expected fragment: ${h1frag})`);
+  mustInclude(label, page, "data-pillnav", "bottom sticky pill nav");
+  mustInclude(label, page, "data-contact-modal", "contact modal");
+  mustInclude(label, page, "data-menu-button", "header menu button (responsive nav)");
+  mustExclude(label, page, "<style", "inline style block (blocked by the live CSP)");
+  mustExclude(label, page, ' style="', "inline style attribute (blocked by the live CSP)");
+  mustExclude(label, page, 'href="platform/"', "platform link (removed 2026-12-01 — private)");
+  mustExclude(label, page, "../platform/", "platform link (removed 2026-12-01 — private)");
+  if (/\bBlaise\b/.test(page)) errors.push(`${label}: a child's name appears on a public page (family privacy rule)`);
+  if (/\bAlli\b/.test(page)) errors.push(`${label}: a child's name appears on a public page (family privacy rule)`);
+}
+
+// ------------------------------------------------------------ home
+const home = html["root"];
 for (const [needle, why] of [
-  ['class="landing-main"', "cards-only landing main"],
-  ['href="contracting/"', "link to the Contracting door"],
-  ['href="community/"', "link to the Community door"],
-  ['href="education/"', "link to the Education door"],
+  ["Discuss a project", "primary CTA"],
+  ["See working systems", "secondary CTA"],
+  ['href="build/"', "Build pillar link"],
+  ['href="systems/"', "Systems pillar link"],
+  ['href="work/"', "Work link"],
+  ['href="community/"', "Community pillar link"],
+  ['href="learn/"', "Learn pillar link"],
+  ["Live estimator demonstrations", "demonstrations stat, honestly labeled"],
+  ['href="work/#task-fabric"', "tests stat links to its evidence"],
+  ['href="work/#palmetteaux"', "demonstrations stat links to its evidence"],
+  ['href="work/#heron-learning"', "attempts stat links to its evidence"],
 ]) mustInclude("root", home, needle, why);
-if ((home.match(/data-pillar-card/g) || []).length !== 3) errors.push("root: expected exactly 3 pillar cards (the three doors)");
-mustInclude("root", home, 'data-pillar-track', "horizontal pillar track");
-mustInclude("root", home, 'data-pillnav', "bottom sticky pill nav");
-mustInclude("root", home, 'data-contact-modal', "contact modal");
-mustInclude("root", home, 'class="pillar-card beam reveal"', "BorderBeam hook on pillar cards");
-mustExclude("root", home, 'href="platform/"', "platform link (platform page removed 2026-12-01 — private)");
-mustExclude("root", home, 'data-menu-button', "header menu button (removed — pill nav replaces it)");
-mustExclude("root", home, 'class="hero"', "hero/intro section (cards-only landing, 2026-12-01)");
-mustExclude("root", home, "<footer", "footer (cards-only landing, 2026-12-01)");
-mustExclude("root", home, "site-header", "site header (cards-only landing, 2026-12-01)");
-mustInclude("root", home, 'data-goto-card="0"', "landing pills switch cards");
-mustExclude("root", home, "pillar-heron", "per-card heron pose sprites (removed 2026-12-02 — the one bottom-right companion re-poses per card instead)");
-mustExclude("root", home, "heron-poses/", "per-card heron pose sprite assets (removed 2026-12-02)");
-mustInclude("root", home, 'class="door-scenes"', "door scene stage (2026-12-01: one twilight scene per door, backdrop form)");
-if ((home.match(/data-door-scene/g) || []).length !== 3) errors.push("root: expected exactly 3 door scenes (one per door)");
-mustInclude("root", home, 'href="landing.css?v=20261203a"', "external landing stylesheet (the live CSP blocks inline styles)");
-// The router carries no pricing at all: every price lives behind a door.
-for (const price of ["$5,000", "$75", "$85", "$95", "$1,500"]) mustExclude("root", home, price, "pricing on the root router");
-// BorderBeam (2026-11-15): the pilot-brief form is the site's only live
-// state; it moved to the Contracting page with the pilot in the pillar
-// split (2026-12-01) — its checks live in the pillar block below.
+mustExclude("root", home, "Shared philosophy", "decorative non-evidence statistic (removed in acceptance)");
+if (/\$\d/.test(home)) errors.push("root: a price appears on the homepage (no public pricing)");
+
+// ------------------------------------------------------------ build
+const build = html["build"];
+for (const [needle, why] of [
+  ["AI Reliability Audit", "offer 01"],
+  ["Workflow Transformation Pilot", "offer 02"],
+  ["AI Infrastructure Stewardship", "offer 03"],
+  ["subject=%5BAudit%5D", "dedicated audit inquiry subject"],
+  ["subject=%5BPilot%5D", "dedicated pilot inquiry subject"],
+  ["subject=%5BStewardship%5D", "dedicated stewardship inquiry subject"],
+  ["data-pilot-brief", "pilot brief form"],
+  ['href="sample-audit/"', "sample audit link"],
+  ["Functional prototype", "pilot stage 1 named"],
+  ["Organization-wide rollout", "pilot stage 4 named"],
+  ["Acceptance criteria", "pilot acceptance criteria"],
+  ["retains its pre-existing tools", "reconciled ownership language"],
+  ["1099/C2C", "contract engineering path"],
+  ["CURRENT AVAILABILITY", "commercial availability statement"],
+  ["copyable-brief", "copyable inquiry brief (no mail client required)"],
+]) mustInclude("build", build, needle, why);
+if (/\$\d/.test(build.replace("Square deposit", ""))) {
+  // Build carries no public prices; the pilot is scoped on a call.
+  // (Any future exception must be scoped and justified here, as the
+  // Palmetteaux case study exception is below.)
+  errors.push("build: a price appears on the Build page (no public pricing)");
+}
+
+// ------------------------------------------------------------ sample audit
+const audit = html["sample-audit"];
+for (const [needle, why] of [
+  ["SANITIZED SAMPLE", "sample labeling"],
+  ["NOT A CLIENT ENGAGEMENT", "not-a-client-engagement labeling"],
+  ["Silent retry storm", "finding F1"],
+  ["Limitations of this sample", "assessment limitations"],
+]) mustInclude("sample-audit", audit, needle, why);
+
+// ------------------------------------------------------------ systems
+const systems = html["systems"];
+for (const [needle, why] of [
+  ["Human intent", "architecture layer 1"],
+  ["Verification", "architecture layer 7"],
+  ["ILLUSTRATIVE", "execution trace labeled illustrative, not captured"],
+  ["Implemented enforcement", "governance claims scoped by status"],
+  ["not a formal proof", "deployed-means-verified scoped as discipline"],
+]) mustInclude("systems", systems, needle, why);
+
+// ------------------------------------------------------------ work
+const work = html["work"];
+for (const [needle, why] of [
+  ['id="task-fabric"', "Task Fabric evidence anchor"],
+  ['id="palmetteaux"', "Palmetteaux evidence anchor"],
+  ['id="heron-learning"', "Heron Learning evidence anchor"],
+  ['id="heron-estate"', "Heron Estate evidence anchor"],
+  ["LEVEL 3", "maturity levels in use"],
+  ["SELF-REPORTED", "estate classification labeled self-reported"],
+  ["Provenance", "claim provenance blocks"],
+  ["Advances to Level 5", "explicit advancement criteria (Heron Learning)"],
+  ["does not advance it further", "explicit advancement criteria (Heron Estate)"],
+  ["publicly runnable", "Palmetteaux verification basis stated"],
+]) mustInclude("work", work, needle, why);
+mustExclude("work", work, "LEVEL 4 &middot; OPERATIONAL</span><p><b>Operational evidence.</b>", "Palmetteaux Level 4 claim (revised to Level 3 in acceptance)");
+
+// ------------------------------------------------------------ community
+const community = html["community"];
+for (const [needle, why] of [
+  ["has not been selected", "OpenWorks status honesty"],
+  ["No workshop has been held yet", "no-workshop-yet honesty"],
+  ["never solicited through community activities", "commercial separation from community content"],
+  ["implies OpenAI endorsement", "no implied OpenAI endorsement"],
+]) mustInclude("community", community, needle, why);
+if (/\$\d/.test(community)) errors.push("community: a price appears on the purely-free Community page");
+
+// ------------------------------------------------------------ learn / research
+const learn = html["learn"];
+mustInclude("learn", learn, "hypothesis", "observation/hypothesis discipline");
+mustInclude("learn", learn, "Research Note 002", "link to the published note");
+mustExclude("learn", learn, "proved itself", "causal overstatement (removed in acceptance)");
+const research = html["research"];
+mustInclude("research", research, "002-teaching-what-is-already-known/", "published note link");
+mustInclude("research", research, "PUBLISHED", "note publication status");
+const note = html["note-002"];
+mustInclude("note-002", note, "What this does not establish", "limits stated in the note");
+mustInclude("note-002", note, "Follow-up measurement", "follow-up measurement defined");
+
+// ------------------------------------------------------------ about / now / contact
+mustInclude("about", html["about"], "answer for QHL", "founder accountability");
+mustInclude("about", html["about"], "aspiration", "future stages labeled aspiration, not accomplishment");
+mustInclude("now", html["now"], "Research Note 002", "Now reflects the note's publication");
+mustInclude("now", html["now"], "Commercial availability", "availability on Now");
+for (const subj of ["%5BBuild%5D", "%5BCommunity%5D", "%5BLearn%5D"]) {
+  mustInclude("contact", html["contact"], `subject=${subj}`, `contact path subject ${subj}`);
+}
+
+// ------------------------------------------------------------ script.js
 const rootScript = await load("script.js");
-mustInclude("root script.js", rootScript, "'beam-active'", "BorderBeam focus binding in script.js");
-mustInclude("root script.js", rootScript, "focusin", "BorderBeam focusin binding in script.js");
-mustInclude("root script.js", rootScript, "companionPoseByDoor", "companion pose follows the centred card (2026-12-02)");
-mustInclude("root script.js", rootScript, "'awaiting_approval'", "hand-up companion pose while the Contact modal is open (2026-12-02)");
-mustInclude("root script.js", rootScript, "heron:companion-state", "companion pose re-applied after companion-side resets (2026-12-02)");
-mustExclude("root", home, "<style", "inline style block on root (blocked by the live CSP; use landing.css)");
-mustExclude("root", home, ' style="', "inline style attribute on root (blocked by the live CSP)");
-mustExclude("root", home, "audience=judge", "retired judge funnel");
-mustExclude("root", home, 'id="judge"', "retired judge section");
+mustInclude("script.js", rootScript, "'beam-active'", "BorderBeam focus binding");
+mustInclude("script.js", rootScript, "focusin", "BorderBeam focusin binding");
+mustInclude("script.js", rootScript, "Workflow Transformation Pilot — brief", "pilot brief subject (broad positioning)");
+mustExclude("script.js", rootScript, "Field Service Workflow Pilot", "legacy field-service-only pilot subject");
+
+// ------------------------------------------------------------ redirects
+for (const [file, target, canonical] of [
+  ["contracting/index.html", "../build/", "https://quantumheronlabs.com/build/"],
+  ["education/index.html", "../learn/", "https://quantumheronlabs.com/learn/"],
+]) {
+  const page = await load(file);
+  mustInclude(file, page, `content="0; url=${target}"`, "meta-refresh redirect to the preferred destination");
+  if (canonicalOf(page) !== canonical) errors.push(`${file}: canonical is ${canonicalOf(page)}, expected ${canonical}`);
+  mustInclude(file, page, 'name="robots" content="noindex"', "redirect stub is noindex");
+}
+
+// ------------------------------------------------------------ privacy
+const privacy = await load("privacy/index.html");
+assetVersionChecks("privacy", privacy);
+for (const [needle, why] of [
+  ["Ownership, stated once and consistently", "reconciled ownership policy"],
+  ["QHL retains its pre-existing tools", "QHL-retained IP in the privacy policy"],
+  ["make no network requests at all", "transmission statement verified against implementation"],
+  ["local animation", "companion functionality described accurately"],
+  ['href="privacy.css?v=' + ASSET_VERSIONS["privacy.css"] + '"', "external privacy stylesheet (live CSP blocks inline styles)"],
+]) mustInclude("privacy", privacy, needle, why);
+mustExclude("privacy", privacy, 'href="../platform/"', "platform link (removed 2026-12-01 — private)");
+mustExclude("privacy", privacy, "<style", "inline style block on privacy (blocked by the live CSP)");
+mustExclude("privacy", privacy, ' style="', "inline style attribute on privacy (blocked by the live CSP)");
+mustExclude("privacy", privacy, "Everything built during a pilot", "superseded ownership absolute");
+const privCanon = canonicalOf(privacy);
+if (privCanon && privCanon !== "https://quantumheronlabs.com/privacy/") errors.push(`privacy: unexpected canonical ${privCanon}`);
+
+// ------------------------------------------------- palmetteaux case study
+// SCOPED PRICING EXCEPTION, by the owner's direction for this page only:
+// the dollar figures are the estimator's own draft outputs for two
+// specific jobs, presented as case-study evidence — not QHL prices.
+const caseStudy = await load("contracting/palmetteaux-estimator/index.html");
+structuralChecks("palmetteaux", caseStudy);
+assetVersionChecks("palmetteaux", caseStudy);
+for (const [needle, why] of [
+  ["Palmetteaux", "Palmetteaux naming"],
+  ["AI Draft", "AI Draft labelling from the tool itself"],
+  ["Human Reviewed", "human-review labelling"],
+  ["estimator outputs", "scoped framing: figures are estimator outputs, not QHL prices"],
+  ["not Quantum Heron Labs prices", "explicit no-QHL-pricing framing"],
+  ["currently paused", "honest business status"],
+  ["captured from the production system on December 1, 2026", "capture provenance line"],
+  ['src="drywall-hole.jpg?v=20261201a"', "drywall demo photo"],
+  ['src="faucet-corroded.jpg?v=20261201a"', "faucet demo photo"],
+  ['href="../../landing.css?v=' + ASSET_VERSIONS["landing.css"] + '"', "external landing stylesheet"],
+  ["Ownership set in the engagement agreement", "reconciled ownership note"],
+  ["underneath all four", "four-pillar framing (repaired paragraph)"],
+]) mustInclude("palmetteaux", caseStudy, needle, why);
+mustExclude("palmetteaux", caseStudy, "You own everything built", "superseded ownership absolute");
+mustExclude("palmetteaux", caseStudy, "<style", "inline style block (blocked by the live CSP)");
+mustExclude("palmetteaux", caseStudy, ' style="', "inline style attribute (blocked by the live CSP)");
 
 // ------------------------------------------- beam scroll carrier (2026-12-03)
-// BorderBeam carrier contract: the beam carrier (.pillar-card) must never
-// be a scroll container -- an absolutely-positioned ::before inside a
-// scroller is laid out at the scroll origin and scrolls with the content,
-// so after an internal scroll the beam's bottom edge rises mid-card.
-// Scrolling lives on the inner .pillar-card-scroll instead.
+// Preserved invariant: the beam carrier must never be a scroll container.
 const landingCss = await load("landing.css");
 function ruleBlock(css, selector) {
   const i = css.indexOf(selector);
@@ -105,137 +292,27 @@ function ruleBlock(css, selector) {
 }
 for (const sel of [".pillar-card {", ".landing-main .pillar-card {"]) {
   const blk = ruleBlock(landingCss, sel);
-  if (!blk) errors.push(`landing.css: missing rule for ${sel}`);
-  else if (/overflow/.test(blk)) errors.push(`landing.css: ${sel} sets overflow -- the beam carrier must not be a scroll container (2026-12-03)`);
-}
-const scrollBlock = ruleBlock(landingCss, ".landing-main .pillar-card-scroll {");
-if (!scrollBlock.includes("overflow-y: auto")) errors.push("landing.css: .pillar-card-scroll must carry overflow-y: auto (the card's internal scroll moved inside, 2026-12-03)");
-if (!scrollBlock.includes("padding: clamp(28px, 4.5vw, 56px)")) errors.push("landing.css: .pillar-card-scroll must carry the card padding clamp so .pillar-band negative margins resolve as before");
-const cardArticles = [...home.matchAll(/<article class="pillar-card beam reveal" data-pillar-card>([\s\S]*?)<\/article>/g)];
-cardArticles.forEach((a, i) => {
-  const count = (a[1].match(/class="pillar-card-scroll"/g) || []).length;
-  if (count !== 1) errors.push(`root: pillar card ${i + 1} must contain exactly one .pillar-card-scroll wrapper (found ${count})`);
-});
-mustInclude("root script.js", rootScript, "querySelector('.pillar-card-scroll')", "wheel handler retargeted to the inner scroller (2026-12-03)");
-
-// ------------------------------------------------------------ privacy
-// The last inline block on the site (removed 2026-11-10): the privacy
-// page's .legal typography was CSP-dead inline, same disease as root
-// and platform. Guard it like the others.
-const privacy = await load("privacy/index.html");
-mustInclude("privacy", privacy, 'href="privacy.css?v=' + CACHE_BUST + '"', "external privacy stylesheet (the live CSP blocks inline styles)");
-mustExclude("privacy", privacy, 'href="../platform/"', "platform link (platform page removed 2026-12-01 — private)");
-mustExclude("privacy", privacy, "<style", "inline style block on privacy (blocked by the live CSP; use privacy.css)");
-mustExclude("privacy", privacy, ' style="', "inline style attribute on privacy (blocked by the live CSP)");
-
-
-// ------------------------------------------------------- pillar pages
-// Pillar split (2026-12-01): the root became a router; the content moved
-// behind three doors. Chris's ruling the same day: NO public pricing
-// anywhere — Community is purely free help (no paid offer, no funnel),
-// Contracting is price-free with the pilot on it, price scrubbed, its
-// brief form included; Education carries the study story and captures.
-// The old public price list is omitted entirely, not relocated.
-const contracting = await load("contracting/index.html");
-structuralChecks("contracting", contracting);
-for (const [needle, why] of [
-  ['id="services"', "services section (moved from root)"],
-  ['id="pilot"', "pilot section (moved from root via Community; price scrubbed 2026-12-01)"],
-  ["Task Fabric", "Task Fabric proof line"],
-  ["No public pricing", "no-pricing statement for the contracting pillar"],
-  ['class="pilot-brief beam"', "BorderBeam hook class on the pilot-brief form"],
-  ['href="../border-beam.css?v=20261115a"', "BorderBeam stylesheet"],
-  ['href="../landing.css?v=20261203a"', "external landing stylesheet"],
-]) mustInclude("contracting", contracting, needle, why);
-if (/\$\d/.test(contracting)) errors.push("contracting: a price appears on the no-pricing pillar page");
-mustExclude("contracting", contracting, "<style", "inline style block (blocked by the live CSP)");
-mustExclude("contracting", contracting, ' style="', "inline style attribute (blocked by the live CSP)");
-
-// Palmetteaux case study (2026-12-01): a worked proof under Contracting.
-// SCOPED PRICING EXCEPTION, by the owner's direction for this page only:
-// the dollar figures on this page are the Palmetteaux estimator's own
-// draft outputs for two specific jobs, presented as case-study evidence —
-// they are not Quantum Heron Labs prices and no offer is made from them.
-// The page must carry that framing explicitly (checked below), and the
-// no-pricing checks on the pillar pages above are unchanged.
-const caseStudy = await load("contracting/palmetteaux-estimator/index.html");
-structuralChecks("contracting/palmetteaux-estimator", caseStudy);
-for (const [needle, why] of [
-  ["Palmetteaux", "Palmetteaux naming"],
-  ["AI Draft", "AI Draft labelling from the tool itself"],
-  ["Human Reviewed", "human-review labelling"],
-  ["estimator outputs", "scoped framing: figures are estimator outputs, not QHL prices"],
-  ["not Quantum Heron Labs prices", "explicit no-QHL-pricing framing"],
-  ["currently paused", "honest business status (Palmetteaux is not taking bookings)"],
-  ["captured from the production system on December 1, 2026", "capture provenance line"],
-  ['src="drywall-hole.jpg?v=20261201a"', "drywall demo photo"],
-  ['src="faucet-corroded.jpg?v=20261201a"', "faucet demo photo"],
-  ['href="../../landing.css?v=20261203a"', "external landing stylesheet"],
-]) mustInclude("contracting/palmetteaux-estimator", caseStudy, needle, why);
-mustExclude("contracting/palmetteaux-estimator", caseStudy, "<style", "inline style block (blocked by the live CSP)");
-mustExclude("contracting/palmetteaux-estimator", caseStudy, ' style="', "inline style attribute (blocked by the live CSP)");
-mustInclude("contracting", contracting, 'href="palmetteaux-estimator/"', "link from Contracting to the case study");
-
-const community = await load("community/index.html");
-structuralChecks("community", community);
-for (const [needle, why] of [
-  ['id="community"', "community section (moved from root)"],
-  ["Free means free", "free-means-free statement"],
-  ["no paid offer", "no-paid-offer statement (Chris's ruling 2026-12-01: Community is purely free help, no funnel)"],
-]) mustInclude("community", community, needle, why);
-// Chris's ruling (2026-12-01, voice): NO public pricing anywhere —
-// Community is purely free help and Contracting is scoped on a call.
-if (/\$\d/.test(community)) errors.push("community: a price appears on the purely-free Community page");
-mustExclude("community", community, 'id="paid"', "paid-help section (removed by Chris's no-pricing-anywhere ruling)");
-mustExclude("community", community, 'id="pilot"', "pilot section (moved to Contracting, price scrubbed)");
-mustExclude("community", community, "<style", "inline style block (blocked by the live CSP)");
-mustExclude("community", community, ' style="', "inline style attribute (blocked by the live CSP)");
-
-const education = await load("education/index.html");
-structuralChecks("education", education);
-for (const [needle, why] of [
-  ['id="education"', "education section (moved from root)"],
-  ["Built for my own kids", "education headline"],
-  ["../assets/product/learn/kids-board-golden-road.webp", "study board capture"],
-  ['href="../community/"', "bridge to the Community door for education businesses"],
-]) mustInclude("education", education, needle, why);
-for (const [label, page] of [["contracting", contracting], ["community", community], ["education", education]]) {
-  mustInclude(label, page, 'data-pillnav', "bottom sticky pill nav");
-  mustInclude(label, page, 'data-contact-modal', "contact modal");
-  mustExclude(label, page, 'href="../platform/"', "platform link (platform page removed 2026-12-01 — private)");
-}
-mustExclude("education", education, "<style", "inline style block (blocked by the live CSP)");
-mustExclude("education", education, ' style="', "inline style attribute (blocked by the live CSP)");
-for (const page of [contracting, community, education]) {
-  if (/\b(Watch|Client)\b/.test(page.replace("client work", "").replace("client data", ""))) {
-    // Watch/Client stay removed from public pages (owner direction 2026-12-01).
-  }
+  if (blk && /overflow/.test(blk)) errors.push(`landing.css: ${sel} sets overflow — the beam carrier must not be a scroll container (2026-12-03)`);
 }
 
 // ------------------------------------------------------ required files
 for (const file of [
   "styles.css", "landing.css", "border-beam.css", "script.js", "heron-mascot.js", "heron-particles.js",
   "manifest.webmanifest", "robots.txt", "sitemap.xml", "favicon.png",
-  "assets/brand/quantum-heron.png", "assets/brand/heron-og-20260719.png",
+  "assets/brand/quantum-heron.png", "assets/brand/heron-og-20260719.png", "assets/qhl-v2.css",
   "privacy/index.html", "privacy/privacy.css",
-  "contracting/index.html", "community/index.html", "education/index.html",
+  "index.html", "build/index.html", "build/sample-audit/index.html", "systems/index.html",
+  "work/index.html", "community/index.html", "learn/index.html", "research/index.html",
+  "research/002-teaching-what-is-already-known/index.html", "about/index.html", "now/index.html",
+  "contact/index.html", "contracting/index.html", "education/index.html",
   "contracting/palmetteaux-estimator/index.html",
   "contracting/palmetteaux-estimator/drywall-hole.jpg",
   "contracting/palmetteaux-estimator/faucet-corroded.jpg",
-  "assets/scenes/scene-build.webp", "assets/scenes/scene-community.webp", "assets/scenes/scene-education.webp",
-  "assets/scenes/scene-build-mobile.webp", "assets/scenes/scene-community-mobile.webp", "assets/scenes/scene-education-mobile.webp",
 ]) {
   try { await access(path.join(root, file)); } catch { errors.push(`missing required asset: ${file}`); }
 }
 
-// ------------------------------------------- fresh capture manifests
-// Feed was recaptured 2026-11-10 from its public surface. Its manifest
-// must be dated, complete, and hash-true. The July 2026 manifests for
-// graph/learn remain in the repo as an archive and are deliberately NOT
-// checked here — those captures are not presented on the platform page
-// as current. (Watch and Client were removed from all public pages on
-// 2026-12-01 at the owner's direction; their captures and manifests were
-// removed with them, so they are not checked either.)
+// ------------------------------------------- capture manifest (preserved)
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 for (const surface of ["feed"]) {
   let manifest;
@@ -257,10 +334,8 @@ for (const surface of ["feed"]) {
 }
 
 // ------------------------------------------- Dockerfile serve check
-// The image COPYs root files by explicit allowlist (platform/, assets/,
-// and privacy/ go wholesale). A required root-level file missing from
-// the COPY line builds green and then 404s live — exactly what happened
-// to landing.css on its first deploy (2026-11-10). Guard it here.
+// Every public page must be inside the production image, via the explicit
+// allowlist — and nothing private may ride along.
 const dockerfile = await load("Dockerfile");
 const copyLine = dockerfile.split("\n").find((line) => line.startsWith("COPY index.html")) || "";
 for (const file of [
@@ -271,24 +346,44 @@ for (const file of [
     errors.push(`Dockerfile: required root file ${file} is not on the image COPY allowlist (would 404 live)`);
   }
 }
-
-for (const dir of ["contracting/", "community/", "education/"]) {
-  if (!dockerfile.includes(`COPY ${dir} `)) errors.push(`Dockerfile: pillar directory ${dir} is not COPYed (would 404 live)`);
+const SERVED_DIRS = ["privacy/", "contracting/", "community/", "education/", "build/", "systems/", "work/", "learn/", "research/", "about/", "now/", "contact/"];
+for (const dir of SERVED_DIRS) {
+  if (!dockerfile.includes(`COPY ${dir} `)) errors.push(`Dockerfile: served directory ${dir} is not COPYed (its pages would 404 live)`);
 }
 if (dockerfile.includes("COPY platform/")) errors.push("Dockerfile: platform/ is still COPYed (platform page removed 2026-12-01 — private)");
+if (/^COPY \. /m.test(dockerfile) || dockerfile.includes("COPY docs/") || dockerfile.includes("COPY scripts/") || dockerfile.includes("COPY deploy/")) {
+  errors.push("Dockerfile: private or non-served content is COPYed into the image");
+}
+
+// nginx routing contract: no SPA fallback masquerading as success.
+const nginx = await load("nginx.conf");
+mustExclude("nginx.conf", nginx, "/index.html;", "SPA fallback target in try_files (unknown routes must 404, not serve the homepage)");
+mustInclude("nginx.conf", nginx, "try_files $uri $uri/ =404;", "honest 404 fallback for unknown routes");
+mustInclude("nginx.conf", nginx, "location ^~ /platform/", "platform privacy boundary preserved");
 
 // ------------------------------------------------------------- sitemap
 const sitemap = await load("sitemap.xml");
 mustExclude("sitemap", sitemap, "quantumheronlabs.com/platform/", "platform entry (removed 2026-12-01 — private)");
-mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/contracting/</loc>", "contracting entry");
-mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/contracting/palmetteaux-estimator/</loc>", "Palmetteaux case study entry");
-mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/community/</loc>", "community entry");
-mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/education/</loc>", "education entry");
-mustInclude("sitemap", sitemap, "<lastmod>2026-11-10</lastmod>", "refreshed lastmod");
+for (const route of [
+  "https://quantumheronlabs.com/", "https://quantumheronlabs.com/build/", "https://quantumheronlabs.com/build/sample-audit/",
+  "https://quantumheronlabs.com/systems/", "https://quantumheronlabs.com/work/", "https://quantumheronlabs.com/community/",
+  "https://quantumheronlabs.com/learn/", "https://quantumheronlabs.com/research/",
+  "https://quantumheronlabs.com/research/002-teaching-what-is-already-known/", "https://quantumheronlabs.com/about/",
+  "https://quantumheronlabs.com/now/", "https://quantumheronlabs.com/contact/", "https://quantumheronlabs.com/privacy/",
+  "https://quantumheronlabs.com/contracting/palmetteaux-estimator/",
+]) {
+  mustInclude("sitemap", sitemap, `<loc>${route}</loc>`, `sitemap entry for ${route}`);
+  // Every sitemap route's top-level directory must be in the image.
+  const seg = route.replace("https://quantumheronlabs.com/", "").split("/")[0];
+  if (seg && !SERVED_DIRS.includes(`${seg}/`)) errors.push(`sitemap: route ${route} is in a directory the Dockerfile does not serve`);
+}
+for (const m of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
+  if (m[1] < "2026-12-10") errors.push(`sitemap: stale lastmod ${m[1]} (predates the institutional restructure)`);
+}
 
 if (errors.length) {
   console.error("Site validation failed:");
   errors.forEach((error) => console.error(`- ${error}`));
   process.exit(1);
 }
-console.log("Validated root (pillar router: horizontal track, pill nav, contact modal, no platform), the three pillar pages, privacy, and sitemap.");
+console.log("Validated the institutional site: 12 primary pages (identity, canonical, H1, asset versions), Build offers and inquiry paths, sample audit, evidence record, redirects, privacy, Palmetteaux case study, Dockerfile serve allowlist, nginx routing contract, and sitemap.");

@@ -77,7 +77,7 @@ briefForm?.addEventListener('submit', (event) => {
     ['What systems or documents are involved?', data.get('systems')],
     ['What would a successful pilot demonstrate?', data.get('success')],
   ].map(([label, value]) => `${label}\n${String(value || '').trim() || '—'}`);
-  const subject = encodeURIComponent('Field Service Workflow Pilot — brief');
+  const subject = encodeURIComponent('Workflow Transformation Pilot — brief');
   const body = encodeURIComponent(lines.join('\n\n'));
   window.location.href = `mailto:chris@quantumheronlabs.com?subject=${subject}&body=${body}`;
 });
