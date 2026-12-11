@@ -7,6 +7,14 @@ COPY privacy/ /usr/share/nginx/html/privacy/
 COPY contracting/ /usr/share/nginx/html/contracting/
 COPY community/ /usr/share/nginx/html/community/
 COPY education/ /usr/share/nginx/html/education/
+COPY build/ /usr/share/nginx/html/build/
+COPY systems/ /usr/share/nginx/html/systems/
+COPY work/ /usr/share/nginx/html/work/
+COPY learn/ /usr/share/nginx/html/learn/
+COPY research/ /usr/share/nginx/html/research/
+COPY about/ /usr/share/nginx/html/about/
+COPY now/ /usr/share/nginx/html/now/
+COPY contact/ /usr/share/nginx/html/contact/
 RUN find /usr/share/nginx/html -type d -exec chmod 755 {} + \
     && find /usr/share/nginx/html -type f -exec chmod 644 {} +
 
