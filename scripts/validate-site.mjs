@@ -77,6 +77,7 @@ const PAGES = [
   ["root", "index.html", "https://quantumheronlabs.com/", "Intelligence into"],
   ["build", "build/index.html", "https://quantumheronlabs.com/build/", "dependable in production"],
   ["sample-audit", "build/sample-audit/index.html", "https://quantumheronlabs.com/build/sample-audit/", "Sample AI Reliability Audit"],
+  ["accountability-demo", "build/accountability-demo/index.html", "https://quantumheronlabs.com/build/accountability-demo/", "Did the agent actually finish"],
   ["systems", "systems/index.html", "https://quantumheronlabs.com/systems/", "persistent infrastructure"],
   ["work", "work/index.html", "https://quantumheronlabs.com/work/", "actually accomplished"],
   ["community", "community/index.html", "https://quantumheronlabs.com/community/", "Upstate small businesses"],
@@ -139,6 +140,7 @@ for (const [needle, why] of [
   ["subject=%5BStewardship%5D", "dedicated stewardship inquiry subject"],
   ["data-pilot-brief", "pilot brief form"],
   ['href="sample-audit/"', "sample audit link"],
+  ['href="accountability-demo/"', "accountability demonstration link"],
   ["Functional prototype", "pilot stage 1 named"],
   ["Organization-wide rollout", "pilot stage 4 named"],
   ["Acceptance criteria", "pilot acceptance criteria"],
@@ -162,6 +164,19 @@ for (const [needle, why] of [
   ["Silent retry storm", "finding F1"],
   ["Limitations of this sample", "assessment limitations"],
 ]) mustInclude("sample-audit", audit, needle, why);
+
+// ----------------------------------------------------- accountability demo
+const demo = html["accountability-demo"];
+for (const [needle, why] of [
+  ["SYNTHETIC WORKED EXAMPLE", "synthetic labeling"],
+  ["NOT A LIVE CLIENT ENGAGEMENT", "not a client claim"],
+  ["No independent authentication", "authorization limitations"],
+  ["Total task cost:</b> unknown", "unknown total"],
+  ['href="scenario.json"', "public synthetic scenario only"],
+  ['href="fixture-receipt.json"', "inspectable synthetic receipt"],
+  ['href="demo.css?v=20261223a"', "demo stylesheet pin"],
+]) mustInclude("accountability-demo", demo, needle, why);
+mustInclude("sample-audit", audit, 'href="../accountability-demo/"', "accountability demonstration crosslink");
 
 // ------------------------------------------------------------ systems
 const systems = html["systems"];
@@ -302,6 +317,8 @@ for (const file of [
   "assets/brand/quantum-heron.png", "assets/brand/heron-og-20260719.png", "assets/qhl-v2.css",
   "privacy/index.html", "privacy/privacy.css",
   "index.html", "build/index.html", "build/sample-audit/index.html", "systems/index.html",
+  "build/accountability-demo/index.html", "build/accountability-demo/demo.css",
+  "build/accountability-demo/scenario.json", "build/accountability-demo/fixture-receipt.json",
   "work/index.html", "community/index.html", "learn/index.html", "research/index.html",
   "research/002-teaching-what-is-already-known/index.html", "about/index.html", "now/index.html",
   "contact/index.html", "contracting/index.html", "education/index.html",
@@ -366,6 +383,7 @@ const sitemap = await load("sitemap.xml");
 mustExclude("sitemap", sitemap, "quantumheronlabs.com/platform/", "platform entry (removed 2026-12-01 — private)");
 for (const route of [
   "https://quantumheronlabs.com/", "https://quantumheronlabs.com/build/", "https://quantumheronlabs.com/build/sample-audit/",
+  "https://quantumheronlabs.com/build/accountability-demo/",
   "https://quantumheronlabs.com/systems/", "https://quantumheronlabs.com/work/", "https://quantumheronlabs.com/community/",
   "https://quantumheronlabs.com/learn/", "https://quantumheronlabs.com/research/",
   "https://quantumheronlabs.com/research/002-teaching-what-is-already-known/", "https://quantumheronlabs.com/about/",
@@ -386,4 +404,5 @@ if (errors.length) {
   errors.forEach((error) => console.error(`- ${error}`));
   process.exit(1);
 }
-console.log("Validated the institutional site: 12 primary pages (identity, canonical, H1, asset versions), Build offers and inquiry paths, sample audit, evidence record, redirects, privacy, Palmetteaux case study, Dockerfile serve allowlist, nginx routing contract, and sitemap.");
+await import("./test-accountability-demo.mjs");
+console.log("Validated the institutional site: 13 primary pages (identity, canonical, H1, asset versions), Build offers and inquiry paths, sample audit, accountability demonstration, evidence record, redirects, privacy, Palmetteaux case study, Dockerfile serve allowlist, nginx routing contract, and sitemap.");

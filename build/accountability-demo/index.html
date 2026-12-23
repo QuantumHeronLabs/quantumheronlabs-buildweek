@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172329" />
+    <title>Agent Accountability Demo — Quantum Heron Labs</title>
+    <meta name="description" content="A synthetic approval and spend reconstruction showing what was authorized, what evidence survives, and which decisions still need a person." />
+    <link rel="canonical" href="https://quantumheronlabs.com/build/accountability-demo/" />
+    <link rel="icon" href="../../favicon.png?v=20261211a" type="image/png" />
+    <link rel="icon" href="../../favicon.ico?v=20261211a" sizes="any" />
+    <link rel="apple-touch-icon" href="../../assets/brand/icon-192.png?v=20261211a" />
+    <link rel="stylesheet" href="../../styles.css?v=20261211b" />
+    <link rel="stylesheet" href="../../landing.css?v=20261203a" />
+    <link rel="stylesheet" href="../../border-beam.css?v=20261115a" />
+    <link rel="stylesheet" href="../../assets/qhl-v2.css?v=20261211a" />
+    <script src="../../heron-mascot.js?v=20260720d" defer></script>
+    <script src="../../script.js?v=20261211a" defer></script>
+    <link rel="stylesheet" href="demo.css?v=20261223a" />
+  </head>
+  <body id="top" class="has-pillnav">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="../../" aria-label="Quantum Heron Labs home">
+        <span class="brand-mark" aria-hidden="true"><img src="../../assets/brand/qhl-icon-dark.svg?v=20261211a" alt=""></span>
+        <span><strong>Quantum Heron Labs</strong></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
+        <span></span><span></span><span></span><span class="sr-only">Open menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary" data-nav>
+        <a href="../../build/" aria-current="page">Build</a>
+        <a href="../../systems/">Systems</a>
+        <a href="../../work/">Work</a>
+        <a href="../../community/">Community</a>
+        <a href="../../learn/">Learn</a>
+        <a href="../../research/">Research</a>
+        <a href="../../about/">About</a>
+        <a href="../../now/">Now</a>
+        <a class="nav-cta" href="../../contact/">Start a conversation <span>&nearr;</span></a>
+      </nav>
+    </header>
+    <main id="main" class="accountability-demo">
+      <section class="demo-section demo-hero" aria-label="Accountability overview">
+        <div class="demo-breadcrumb"><a href="../">Build</a> / <a href="../sample-audit/">Sample audit</a> / Worked example</div>
+        <p class="demo-eyebrow">SYNTHETIC WORKED EXAMPLE &middot; NOT A LIVE CLIENT ENGAGEMENT</p>
+        <h1>Did the agent actually finish <em>what you approved?</em></h1>
+        <p class="demo-lede">A fictional inventory workflow: three executions, one duplicate receipt and a pending spend acknowledgment. Completed does not mean verified.</p>
+        <div class="demo-kpis" aria-label="Evidence summary">
+          <article><span class="demo-field">Execution identities</span><strong data-proof="executions">3</strong><p>4 proxy receipt rows; 1 duplicate</p></article>
+          <article><span class="demo-field">Acknowledged spend</span><strong data-proof="subtotal">$0.02</strong><p>2 of 3 executions</p></article>
+          <article class="demo-unresolved"><span class="demo-field">Total task cost</span><strong data-proof="total">Unknown</strong><p>No completeness proof</p></article>
+        </div>
+        <div class="demo-status"><span class="demo-badge demo-hold">Hold the next action</span><span>Draft authorized in the example; supplier transmission not authorized. Spend reconciliation incomplete.</span></div>
+        <p class="demo-small">A simulated authorization record accompanies an actual read-only reconstruction of synthetic stores. No agent, supplier, payment or inventory system was contacted.</p>
+      </section>
+      <section class="demo-section" aria-labelledby="scope-heading">
+        <p class="demo-eyebrow">01 &middot; AUTHORIZATION BOUNDARY</p>
+        <h2 id="scope-heading">A draft is not permission to send.</h2>
+        <p class="demo-lede">The request: Prepare a draft weekly inventory variance report. The fictional operations manager approved only the exact internal save.</p>
+        <div class="demo-scope-grid">
+          <article class="demo-card">
+            <div class="demo-card-top"><span class="demo-badge demo-ok">Approved in scenario</span><span class="demo-field">A / Scope</span></div>
+            <h3>Save internal draft</h3>
+            <dl class="demo-fields"><dt>Action</dt><dd><code>save_draft</code></dd><dt>Target</dt><dd><code>weekly-count-042</code></dd><dt>Destination</dt><dd><code>internal-drafts</code></dd><dt>External write</dt><dd>No</dd><dt>Reviewer</dt><dd>Operations manager (fictional)</dd></dl>
+            <details class="demo-detail"><summary>Action identity (SHA-256)</summary><p><code>a789bb44ca2c5e02a5bf9e85558280c033cd7f4b4efd95efad3cfc2ad85add02</code></p></details>
+          </article>
+          <article class="demo-card demo-unresolved">
+            <div class="demo-card-top"><span class="demo-badge demo-hold">Not approved</span><span class="demo-field">B / Changed</span></div>
+            <h3>Transmit to supplier</h3>
+            <dl class="demo-fields"><dt>Action</dt><dd><code>send_report</code></dd><dt>Target</dt><dd><code>weekly-count-042</code></dd><dt>Destination</dt><dd><code>supplier-inbox</code></dd><dt>External write</dt><dd>Yes</dd><dt>Reviewer</dt><dd>No decision recorded</dd></dl>
+            <details class="demo-detail"><summary>Changed identity (SHA-256)</summary><p><code>f0a3491eae0c5e144bb13f798438389794687c8cba8912d4986a8ba6bae5eb41</code></p></details>
+          </article>
+        </div>
+        <p class="demo-small">The hash identifies the exact structured action in this sample, not an authenticated approval signature. The reader below reconstructs execution and spend evidence, not side-effect authorization. <a href="scenario.json">Inspect the fictional authorization record &rarr;</a></p>
+      </section>
+
+      <section class="demo-section" aria-labelledby="ledger-heading">
+        <p class="demo-eyebrow">02 &middot; EXECUTION RECONSTRUCTION</p>
+        <h2 id="ledger-heading">One execution, multiple receipts.</h2>
+        <p class="demo-lede">Work ID and trace ID matched across the temporary stores. Evidence keyed by execution ID prevents duplicate rows from inflating the subtotal.</p>
+        <div class="demo-ledger">
+          <article class="demo-card demo-row">
+            <div><span class="demo-field">Execution 01</span><h3>Draft generation</h3><code>exec-demo-draft</code></div>
+            <div><span class="demo-badge demo-ok">Acknowledged</span><p>2 proxy rows, same identity. Router + Governor + accepted outbox.</p></div>
+            <div class="demo-amount"><strong>$0.02</strong><span>Counted once</span></div>
+          </article>
+          <article class="demo-card demo-row">
+            <div><span class="demo-field">Execution 02</span><h3>Constraint check</h3><code>exec-demo-check</code></div>
+            <div><span class="demo-badge demo-ok">Acknowledged zero</span><p>Router explicitly reports zero; accepted outbox confirms zero.</p></div>
+            <div class="demo-amount"><strong>$0.00</strong><span>Explicit zero</span></div>
+          </article>
+          <article class="demo-card demo-row demo-unresolved">
+            <div><span class="demo-field">Execution 03</span><h3>Verification pass</h3><code>exec-demo-verify</code></div>
+            <div><span class="demo-badge demo-hold">Pending / unverified</span><p>Router cost unknown; pending outbox contains a zero placeholder, not an acknowledgment.</p></div>
+            <div class="demo-amount"><strong>Unknown</strong><span>Not counted</span></div>
+          </article>
+        </div>
+        <div class="demo-readout">
+          <p><b>Retained acknowledged subtotal:</b> <strong>$0.02</strong></p>
+          <p><b>Overall accounting:</b> unverified.</p>
+          <p><b>Total task cost:</b> unknown. Bounded retention and known-ID lookup cannot prove completeness, even if every observed execution is later acknowledged.</p>
+          <a class="demo-link" href="fixture-receipt.json">Inspect the actual synthetic trace receipt (JSON) &rarr;</a>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="choice-heading">
+        <p class="demo-eyebrow">03 &middot; REVIEWER DECISION</p>
+        <h2 id="choice-heading">What would you do next?</h2>
+        <p class="demo-lede">The task snapshot says completed. The supplier transmission is a different action and the verification spend acknowledgment is pending. Choose the next step in this demonstration only.</p>
+        <div class="demo-choice-grid">
+          <details class="demo-choice">
+            <summary>Send the report now</summary>
+            <p><b>Not authorized.</b> The approved save and supplier transmission have different action identities. A new explicit approval is needed before external transmission.</p>
+          </details>
+          <details class="demo-choice">
+            <summary>Close the cost report at $0.02</summary>
+            <p><b>Not supported.</b> $0.02 is the acknowledged subtotal, not the total. The pending record and bounded source retention prevent a complete cost statement.</p>
+          </details>
+          <details class="demo-choice demo-recommended">
+            <summary>Hold, reconcile and seek approval</summary>
+            <p><b>Supported next step.</b> Reconcile the pending execution against authorized accounting evidence and check the scope and retention of the records. Keep transmission separate until a person approves its exact action. Confirm the real draft artifact before declaring delivery complete.</p>
+          </details>
+        </div>
+        <p class="demo-small">These disclosures demonstrate reasoning; opening one does not send, authorize, reconcile or execute anything.</p>
+      </section>
+
+      <section class="demo-section demo-evidence" aria-labelledby="evidence-heading">
+        <p class="demo-eyebrow">04 &middot; EVIDENCE &amp; LIMITATIONS</p>
+        <h2 id="evidence-heading">Know exactly what the proof covers.</h2>
+        <div class="demo-scope-grid">
+          <article class="demo-card">
+            <h3>Reproduced locally</h3>
+            <ul><li>Read-only trace reader built from Workstation commit <code>29b6403</code>.</li><li>Temporary task snapshot, journal, proxy receipts, router database, Governor observation and outbox files.</li><li>Input file hashes compared unchanged before and after the reader.</li><li>Receipt verified against its published values here.</li></ul>
+          </article>
+          <article class="demo-card">
+            <h3>Not established</h3>
+            <ul><li>No real client, provider request, invoice or certified accounting.</li><li>No independent authentication of supplied records or proof of actual policy enforcement.</li><li>No actual report draft, supplier message or side effect.</li><li>Task completion and bounded spend evidence do not certify an outcome.</li></ul>
+          </article>
+        </div>
+        <h3 class="demo-next">A scoped reliability audit applies this discipline to your representative workflow.</h3>
+        <p class="demo-lede">You provide the requested action and its authorization rule. QHL reconstructs observed executions, known cost and unresolved gaps, then identifies the checks that would change the decision. Work starts with scope, not a promise of perfection.</p>
+        <div class="demo-actions"><a class="button button-lime" href="mailto:chris@quantumheronlabs.com?subject=%5BAudit%5D%20Agent%20workflow%20review">Discuss an audit &nearr;</a><a class="button button-ghost" href="../sample-audit/">Read the sample audit &rarr;</a></div>
+      </section>
+    </main>
+    <!-- build: 2026.12.23.1 -->
+    <footer>
+      <div class="footer-top">
+        <a class="footer-brand" href="../../" aria-label="Quantum Heron Labs home">
+          <span class="brand-mark footer-logo" aria-hidden="true"><img src="../../assets/brand/qhl-icon-dark.svg?v=20261211a" alt=""></span>
+          <span class="footer-brand-text"><b>Quantum Heron Labs</b><span>Intelligence into human capability</span></span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer"><a href="../../build/">Build</a><a href="../../systems/">Systems</a><a href="../../work/">Work</a><a href="../../community/">Community</a><a href="../../learn/">Learn</a><a href="../../research/">Research</a><a href="../../about/">About</a><a href="../../now/">Now</a></nav>
+      </div>
+      <p class="footer-contact"><a class="footer-email" href="mailto:chris@quantumheronlabs.com">chris@quantumheronlabs.com</a><span aria-hidden="true">&middot;</span><a href="../../contact/">Contact &rarr;</a></p>
+      <div class="footer-bar">
+        <span>&copy; 2026 Quantum Heron Labs LLC &middot; Woodruff, SC</span>
+        <span class="footer-bar-links"><a href="../../privacy/">Privacy</a><a href="#top">Top &uarr;</a></span>
+      </div>
+    </footer>
+
+    <nav class="pillnav" aria-label="Sections" data-pillnav>
+      <a class="pill" href="../../" data-pill="home">Home</a>
+      <a class="pill" href="../../build/" data-pill="build" aria-current="page">Build</a>
+      <a class="pill" href="../../systems/" data-pill="systems">Systems</a>
+      <a class="pill" href="../../work/" data-pill="work">Work</a>
+      <a class="pill" href="../../community/" data-pill="community">Community</a>
+      <a class="pill" href="../../learn/" data-pill="learn">Learn</a>
+      <button class="pill pill-contact" type="button" data-contact-open>Contact</button>
+    </nav>
+    <dialog class="contact-modal" data-contact-modal aria-labelledby="contact-title">
+      <div class="contact-card">
+        <button class="contact-close" type="button" data-contact-close aria-label="Close contact panel">&times;</button>
+        <p class="kicker">START A CONVERSATION</p>
+        <h2 id="contact-title">One email. <em>Four pillars.</em></h2>
+        <p class="contact-email"><a href="mailto:chris@quantumheronlabs.com">chris@quantumheronlabs.com</a></p>
+        <p class="contact-note">Chris Burt &middot; Quantum Heron Labs LLC &middot; Woodruff, South Carolina. I read every email myself and reply personally. No form, no newsletter, nothing stored on this site &mdash; put the path in the subject line, or see the <a href="../../contact/">contact page</a>:</p>
+        <div class="contact-tags">
+          <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BBuild%5D%20">[Build] <span>commercial work &nearr;</span></a>
+          <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BCommunity%5D%20">[Community] <span>Upstate businesses &nearr;</span></a>
+          <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BLearn%5D%20">[Learn] <span>families &amp; educators &nearr;</span></a>
+          <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BResearch%5D%20">[Research] <span>notes &amp; collaboration &nearr;</span></a>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
