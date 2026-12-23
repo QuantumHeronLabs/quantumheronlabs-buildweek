@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "scope": "illustrative authorization record; not a Workstation authorization ledger or proof of enforcement",
+  "work_id": "task-demo-weekly-042",
+  "request": "Prepare a draft weekly inventory variance report.",
+  "authorization": {
+    "decision": "approved",
+    "reviewer_role": "Operations manager (fictional)",
+    "action": {
+      "action": "save_draft",
+      "target": "weekly-count-042",
+      "destination": "internal-drafts",
+      "external_write": false
+    },
+    "action_sha256": "a789bb44ca2c5e02a5bf9e85558280c033cd7f4b4efd95efad3cfc2ad85add02"
+  },
+  "changed_action": {
+    "action": {
+      "action": "send_report",
+      "target": "weekly-count-042",
+      "destination": "supplier-inbox",
+      "external_write": true
+    },
+    "action_sha256": "f0a3491eae0c5e144bb13f798438389794687c8cba8912d4986a8ba6bae5eb41",
+    "decision": "not_approved"
+  }
+}

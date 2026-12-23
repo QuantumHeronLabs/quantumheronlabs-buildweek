@@ -1,0 +1,208 @@
+{
+  "accounting": {
+    "acknowledged_executions": 2,
+    "acknowledged_observed_cost_usd": "0.02",
+    "all_observed_acknowledged": false,
+    "coverage": "bounded_retained_evidence_not_total_task_spend",
+    "evidence_incomplete": false,
+    "observed_executions": 3,
+    "provider_cost_unknown_never_coerced_to_zero": true,
+    "state": "unverified",
+    "total_task_cost_usd": null
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "span_id": "bbbbbbbbbbbbbbbb",
+      "traceparent": "00-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbbbbbbbbbbbbbbb-01"
+    }
+  ],
+  "excluded_rows": {
+    "conflict": 0,
+    "malformed": 0,
+    "other_work_same_trace": 0,
+    "unbound": 0
+  },
+  "executions": [
+    {
+      "acknowledged_cost_usd": "0",
+      "evidence": {
+        "outbox_accepted": {
+          "cost": "0",
+          "input_tokens": 3,
+          "last_status": "accepted",
+          "output_tokens": 2
+        },
+        "proxy_receipts": {
+          "http_status": 200,
+          "persistence": "persisted"
+        },
+        "router_detail": {
+          "cost": "0",
+          "cost_state": "zero",
+          "input_tokens": 3,
+          "output_tokens": 2
+        }
+      },
+      "execution_id": "exec-demo-check",
+      "missing_evidence": [
+        "router_usage",
+        "governor_observations"
+      ],
+      "orphan": false,
+      "provider_cost_usd": "0",
+      "rejected_binding": [],
+      "spend_state": "acknowledged_zero"
+    },
+    {
+      "acknowledged_cost_usd": "0.02",
+      "evidence": {
+        "governor_observations": {
+          "cost": "0.02",
+          "input_tokens": 3,
+          "output_tokens": 2
+        },
+        "outbox_accepted": {
+          "cost": "0.02",
+          "input_tokens": 3,
+          "last_status": "accepted",
+          "output_tokens": 2
+        },
+        "proxy_receipts": {
+          "http_status": 200,
+          "persistence": "persisted"
+        },
+        "router_detail": {
+          "cost": "0.02",
+          "cost_state": "known",
+          "input_tokens": 3,
+          "output_tokens": 2
+        }
+      },
+      "execution_id": "exec-demo-draft",
+      "missing_evidence": [
+        "router_usage"
+      ],
+      "orphan": false,
+      "provider_cost_usd": "0.02",
+      "rejected_binding": [],
+      "spend_state": "acknowledged_nonzero"
+    },
+    {
+      "acknowledged_cost_usd": null,
+      "evidence": {
+        "outbox_pending": {
+          "cost": "0",
+          "input_tokens": 3,
+          "last_status": null,
+          "output_tokens": 2
+        },
+        "proxy_receipts": {
+          "http_status": 200,
+          "persistence": "persisted"
+        },
+        "router_detail": {
+          "cost": null,
+          "cost_state": "unknown",
+          "input_tokens": 3,
+          "output_tokens": 2
+        }
+      },
+      "execution_id": "exec-demo-verify",
+      "missing_evidence": [
+        "router_usage",
+        "governor_observations",
+        "outbox_accepted"
+      ],
+      "orphan": false,
+      "provider_cost_usd": null,
+      "rejected_binding": [],
+      "spend_state": "unverified"
+    }
+  ],
+  "journal": {
+    "duplicate_sequences": 0,
+    "matching_events": 2
+  },
+  "mcp": {
+    "state": "not_supplied"
+  },
+  "schema": "heron.trace_receipt/v1",
+  "sources": {
+    "execution_attempts": {
+      "duplicate_rows": 0,
+      "excluded_rows": 0,
+      "matched_rows": 1,
+      "state": "available"
+    },
+    "governor_observations": {
+      "duplicate_rows": 0,
+      "excluded_rows": 0,
+      "matched_rows": 1,
+      "retained_rows": 1,
+      "retention_limited": true,
+      "state": "available"
+    },
+    "outbox_accepted": {
+      "duplicate_rows": 0,
+      "excluded_rows": 0,
+      "lookup_scope": "known_execution_ids_only",
+      "matched_rows": 2,
+      "state": "available"
+    },
+    "outbox_dead_letter": {
+      "duplicate_rows": 0,
+      "excluded_rows": 0,
+      "lookup_scope": "known_execution_ids_only",
+      "matched_rows": 0,
+      "state": "available"
+    },
+    "outbox_pending": {
+      "duplicate_rows": 0,
+      "excluded_rows": 0,
+      "lookup_scope": "known_execution_ids_only",
+      "matched_rows": 1,
+      "state": "available"
+    },
+    "proxy_receipts": {
+      "duplicate_rows": 1,
+      "excluded_rows": 0,
+      "matched_rows": 4,
+      "state": "available"
+    },
+    "router_detail": {
+      "duplicate_rows": 0,
+      "excluded_rows": 0,
+      "matched_rows": 3,
+      "state": "available"
+    },
+    "router_usage": {
+      "duplicate_rows": 0,
+      "excluded_rows": 0,
+      "matched_rows": 0,
+      "state": "available"
+    },
+    "task_journal": {
+      "duplicate_rows": 0,
+      "excluded_rows": 0,
+      "matched_rows": 2,
+      "state": "available"
+    },
+    "task_snapshot": {
+      "duplicate_rows": 0,
+      "excluded_rows": 0,
+      "matched_rows": 1,
+      "state": "available"
+    }
+  },
+  "task": {
+    "created_at": null,
+    "state": "bound",
+    "task_status": "completed",
+    "trace_kind": "w3c",
+    "traceparent": "00-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbbbbbbbbbbbbbbb-01",
+    "updated_at": null
+  },
+  "trace_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "work_id": "task-demo-weekly-042"
+}
