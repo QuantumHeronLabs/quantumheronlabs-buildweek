@@ -17,6 +17,20 @@
     <script src="../../heron-mascot.js?v=20260720d" defer></script>
     <script src="../../heron-particles.js?v=20261110c" defer></script>
     <script src="../../script.js?v=20261211a" defer></script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Quantum Heron Labs" />
+    <meta property="og:title" content="Sample AI Reliability Audit" />
+    <meta property="og:description" content="A sanitized sample AI Reliability Audit performed on QHL&#x27;s own agent infrastructure: retry-storm, upstream terms change, shared budget contention and allowlist drift findings, with severity, evidence, remediation and limitations." />
+    <meta property="og:url" content="https://quantumheronlabs.com/build/sample-audit/" />
+    <meta property="og:image" content="https://quantumheronlabs.com/assets/brand/qhl-social-20261224.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quantum Heron Labs — founder-led AI engineering; governed agents, workflow pilots and reliability audits." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sample AI Reliability Audit" />
+    <meta name="twitter:description" content="A sanitized sample AI Reliability Audit performed on QHL&#x27;s own agent infrastructure: retry-storm, upstream terms change, shared budget contention and allowlist drift findings, with severity, evidence, remediation and limitations." />
+    <meta name="twitter:image" content="https://quantumheronlabs.com/assets/brand/qhl-social-20261224.png" />
+    <meta name="twitter:image:alt" content="Quantum Heron Labs brand card" />
   </head>
   <body id="top" class="has-pillnav">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -44,9 +58,9 @@
       <section class="hire section-pad">
         <div class="section-label reveal"><span>01</span> BUILD &middot; SAMPLE DELIVERABLE</div>
         <div class="reveal">
-          <p class="kicker">SANITIZED SAMPLE &middot; NOT A CLIENT ENGAGEMENT</p>
+          <p class="kicker">SANITIZED SAMPLE &middot; INTERNAL INFRASTRUCTURE AUDIT</p>
           <h1>Sample AI Reliability Audit. <em>QHL&rsquo;s own infrastructure, audited.</em></h1>
-          <p class="hire-lede">This is a real audit, performed on a bounded component of QHL&rsquo;s own agent infrastructure &mdash; the model-routing and spend-governance layer of the Heron Estate &mdash; and sanitized for publication: no client data, no credentials, no internal endpoints. It exists so a prospective client can inspect the deliverable before requesting one. Findings are stated as observed in December 2026; severities reflect consequence to a small operator, not to an enterprise.</p>
+          <p class="hire-lede">This internal audit examines a bounded component of QHL&rsquo;s agent infrastructure: model routing and spend governance. It is a sanitized reference deliverable, NOT A CLIENT ENGAGEMENT. Findings reflect observed conditions in December 2026; severities are calibrated to a single-team production stack.</p>
         </div>
       </section>
       <section class="hire section-pad">
@@ -55,8 +69,8 @@
           <table class="cap-table">
             <tr><th>Finding</th><th>Severity &middot; evidence &middot; status</th></tr>
             <tr><td><b>F1 &middot; Silent retry storm in spend reconciliation</b></td><td><p><b>High.</b> The reconciliation outbox retried unverified spend records indefinitely, generating repeated upstream calls and log volume that masked real errors. Evidence: server logs over several days. <b>Status: fixed and verified</b> &mdash; unverified records are now skipped and records older than 7 days are dead-lettered; zero storm lines observed since the fix was deployed.</p></td></tr>
-            <tr><td><b>F2 &middot; Upstream model silently changed terms</b></td><td><p><b>Medium.</b> A free-tier model included in production routing combinations became paid upstream without notice; dependent routes began failing and risking unplanned spend. Evidence: routing catalog vs. upstream behavior. <b>Status: fixed</b> &mdash; the model was retired from all combinations and allowlists; the class of failure (upstream terms changing silently) is the durable lesson, addressed in the remediation plan.</p></td></tr>
-            <tr><td><b>F3 &middot; Shared budget pool creates structural contention</b></td><td><p><b>Medium.</b> One daily free-tier cap is shared across every governed routing combination plus a health-check that runs every five minutes, so routine monitoring competes with real work for the same budget. Evidence: usage accounting. <b>Status: identified; remediation is an ownership decision</b> (separate the health-check budget, add a paid lane, or accept the contention) &mdash; an audit reports this class of finding rather than silently choosing.</p></td></tr>
+            <tr><td><b>F2 &middot; Upstream model silently changed terms</b></td><td><p><b>Medium.</b> An upstream model shifted from a no-cost pricing tier to a paid tier without notice; dependent routes began failing and risking unplanned spend. Evidence: routing catalog vs. upstream behavior. <b>Status: fixed</b> &mdash; the model was retired from all combinations and allowlists; the class of failure (upstream terms changing silently) is the durable lesson, addressed in the remediation plan.</p></td></tr>
+            <tr><td><b>F3 &middot; Shared budget pool creates structural contention</b></td><td><p><b>Medium.</b> A shared daily provider quota covered both governed task traffic and a five-minute health check, creating contention between monitoring and work. Evidence: usage accounting. <b>Status: identified; remediation is an ownership decision</b> (separate the health-check budget, add a paid lane, or accept the contention) &mdash; an audit reports this class of finding rather than silently choosing.</p></td></tr>
             <tr><td><b>F4 &middot; Allowlist drift after model retirements</b></td><td><p><b>Low.</b> Retired models remained present in governance allowlists until a drift audit removed them &mdash; harmless here, but drift between what a policy intends and what it contains is how F2-class failures start. <b>Status: fixed</b>; a recurring drift check is recommended.</p></td></tr>
           </table>
         </div>
@@ -91,7 +105,7 @@
         </a>
         <nav class="footer-nav" aria-label="Footer"><a href="../../build/">Build</a><a href="../../systems/">Systems</a><a href="../../work/">Work</a><a href="../../community/">Community</a><a href="../../learn/">Learn</a><a href="../../research/">Research</a><a href="../../about/">About</a><a href="../../now/">Now</a></nav>
       </div>
-      <p class="footer-contact"><a class="footer-email" href="mailto:chris@quantumheronlabs.com">chris@quantumheronlabs.com</a><span aria-hidden="true">&middot;</span><a href="../../contact/">Contact &rarr;</a></p>
+      <p class="footer-contact"><a class="footer-email" href="mailto:chris@quantumheronlabs.com">chris@quantumheronlabs.com</a><span aria-hidden="true">&middot;</span><a href="https://github.com/QuantumHeronLabs">GitHub</a><span aria-hidden="true">&middot;</span><a href="../../contact/">Contact &rarr;</a></p>
       <div class="footer-bar">
         <span>&copy; 2026 Quantum Heron Labs LLC &middot; Woodruff, SC</span>
         <span class="footer-bar-links"><a href="../../privacy/">Privacy</a><a href="#top">Top &uarr;</a></span>
@@ -111,9 +125,9 @@
       <div class="contact-card">
         <button class="contact-close" type="button" data-contact-close aria-label="Close contact panel">&times;</button>
         <p class="kicker">START A CONVERSATION</p>
-        <h2 id="contact-title">One email. <em>Four pillars.</em></h2>
+        <h2 id="contact-title">One email. <em>Four inquiry paths.</em></h2>
         <p class="contact-email"><a href="mailto:chris@quantumheronlabs.com">chris@quantumheronlabs.com</a></p>
-        <p class="contact-note">Chris Burt &middot; Quantum Heron Labs LLC &middot; Woodruff, South Carolina. I read every email myself and reply personally. No form, no newsletter, nothing stored on this site &mdash; put the path in the subject line, or see the <a href="../../contact/">contact page</a>:</p>
+        <p class="contact-note">Chris Burt &middot; Quantum Heron Labs LLC &middot; Upstate South Carolina. I read every email myself and reply personally. No form, no newsletter, nothing stored on this site &mdash; put the path in the subject line, or see the <a href="../../contact/">contact page</a>:</p>
         <div class="contact-tags">
           <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BBuild%5D%20">[Build] <span>commercial work &nearr;</span></a>
           <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BCommunity%5D%20">[Community] <span>Upstate businesses &nearr;</span></a>
