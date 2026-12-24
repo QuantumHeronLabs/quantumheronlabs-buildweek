@@ -1,56 +1,33 @@
 # Quantum Heron Labs — site
 
-The public site for Quantum Heron Labs LLC, live at <https://quantumheronlabs.com/>.
+The public site for QHL LLC, live at <https://quantumheronlabs.com/>.
 
-The landing page is the whole front door: a full-viewport, cards-only
-horizontal track — no hero, no vertical page scroll — with three cards, one
-per door, and a bottom pill nav (Contracting / Community / Education /
-Contact) that moves between them.
+The institutional site presents founder-led engineering and applied research.
+Four linked areas share the same evidence standard.
 
-## The three doors
+- **[Build](https://quantumheronlabs.com/build/)** — AI Reliability Audit,
+  Workflow Transformation Pilot, and AI Infrastructure Stewardship.
+  Scope and pricing are agreed in writing; there is no public price list.
+- **[Systems](https://quantumheronlabs.com/systems/)** — the Heron Estate,
+  QHL's self-hosted agent infrastructure and operational proving ground.
+- **[Community](https://quantumheronlabs.com/community/)** — planned free,
+  practical AI workshops for independent Upstate small businesses.
+  The first date and venue are pending.
+- **[Learn](https://quantumheronlabs.com/learn/)** — learning research using
+  private deployments, with aggregate findings and limitations disclosed.
 
-- **Contracting — Build** (`/contracting/`): agent harnesses, MCP and tool
-  integration, verified reasoning and evaluation, legacy and OS-level
-  automation, governed device and field action, and local-first deployment
-  for startups, agencies, and tech teams. Scoped, demo-driven,
-  fixed-outcome engagements. **No public pricing** — engagements are scoped
-  on a short call and priced in the proposal.
-  - Proof: [Task Fabric](https://github.com/QuantumHeronLabs/task-fabric-svn),
-    public code with 416 tests.
-  - Case study: [Palmetteaux Services estimator](https://quantumheronlabs.com/contracting/palmetteaux-estimator/)
-    — a photo in, a governed AI draft estimate out, run live against the
-    production system on two real jobs from my own Upstate handyman
-    business. The AI proposes; a human confirms before anything is booked.
-  - The Field Service Workflow Pilot is a scoped 2–4 week private
-    prototype, priced on the scoping call — there is no published pilot
-    price.
-- **Community — Local** (`/community/`): free, hands-on AI help for
-  independently owned businesses across the Upstate (Greenville,
-  Spartanburg, Simpsonville, Mauldin, Greer, Woodruff) — one boring job
-  that eats the week, built with the owner in the tools they already use.
-  This is the work I am applying to OpenAI's OpenWorks program to do:
-  four community days a month plus one open workshop ("Reclaiming Five
-  Hours of Your Workweek"). Applying now — not selected yet. There is
-  nothing to buy behind this door.
-- **Education — Learn** (`/education/`): learning tools built for my own
-  two kids — and for myself — measured in real use (908 attempts across
-  322 sessions) and rebuilt against that evidence. Not a product and
-  nothing for sale: ideas in development about edtech, homeschool and
-  hybrid school, and building real learning capacity at home.
+The [Work page](https://quantumheronlabs.com/work/) records evidence levels,
+provenance, and what is not yet independently or commercially validated.
+Public examples include [Task Fabric](https://github.com/QuantumHeronLabs/task-fabric-svn),
+the [Palmetteaux estimator walkthrough](https://quantumheronlabs.com/contracting/palmetteaux-estimator/),
+a [sanitized internal audit](https://quantumheronlabs.com/build/sample-audit/),
+and a [synthetic accountability example](https://quantumheronlabs.com/build/accountability-demo/).
 
-## Live experience
-
-- Landing (cards only): <https://quantumheronlabs.com/>
-- Contracting: <https://quantumheronlabs.com/contracting/>
-- Palmetteaux estimator case study: <https://quantumheronlabs.com/contracting/palmetteaux-estimator/>
-- Community: <https://quantumheronlabs.com/community/>
-- Education: <https://quantumheronlabs.com/education/>
-- Privacy: <https://quantumheronlabs.com/privacy/>
-
-There is no `/platform/` page. It was removed in the December 2026
-minimize pass and now returns 404. The private Heron systems behind the
-three doors are not public destinations; the case study and the public
-Task Fabric repo are the checkable proof.
+[Research Notes](https://quantumheronlabs.com/research/) lists published notes
+only. [Contact](https://quantumheronlabs.com/contact/) uses four inquiry tags:
+Build, Community, Learn and Research. The legacy `/contracting/` and
+`/education/` URLs redirect to the current pages; the privacy boundary
+at `/platform/` remains non-public.
 
 ## History
 
@@ -60,8 +37,8 @@ dated, in:
 
 - [`SUBMISSION.md`](./SUBMISSION.md) — **historical record** of the July submission
 
-The site has been rebuilt several times since July; the current
-three-door, cards-only form shipped in December 2026.
+The site has been rebuilt several times since July; the institutional
+four-area structure shipped in December 2026.
 
 ## Run locally
 
@@ -95,11 +72,13 @@ branch → review → merge → deploy from the canonical VPS checkout.
 
 ## Files
 
-- `index.html` — the cards-only landing page (root)
-- `contracting/` — the Contracting door, including
+- `index.html` — institutional homepage
+- `build/` — current engineering offers and sample deliverables
+- `contracting/` — the legacy redirect, including
   `contracting/palmetteaux-estimator/` (the case study)
-- `community/` — the Community door
-- `education/` — the Education door
+- `community/` — Community page
+- `education/` — legacy redirect to Learn
+- `learn/`, `systems/`, `work/`, `research/`, `about/`, `now/`, `contact/` — institutional pages
 - `privacy/` — privacy page
 - `landing.css` / `styles.css` — visual system (landing track + door pages)
 - `script.js` — pill navigation, card track, contact dialog, progressive reveal

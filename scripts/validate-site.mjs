@@ -79,7 +79,7 @@ const PAGES = [
   ["sample-audit", "build/sample-audit/index.html", "https://quantumheronlabs.com/build/sample-audit/", "Sample AI Reliability Audit"],
   ["accountability-demo", "build/accountability-demo/index.html", "https://quantumheronlabs.com/build/accountability-demo/", "Did the agent actually finish"],
   ["systems", "systems/index.html", "https://quantumheronlabs.com/systems/", "persistent infrastructure"],
-  ["work", "work/index.html", "https://quantumheronlabs.com/work/", "actually accomplished"],
+  ["work", "work/index.html", "https://quantumheronlabs.com/work/", "verification records"],
   ["community", "community/index.html", "https://quantumheronlabs.com/community/", "Upstate small businesses"],
   ["learn", "learn/index.html", "https://quantumheronlabs.com/learn/", "genuine capability"],
   ["research", "research/index.html", "https://quantumheronlabs.com/research/", "technical essays"],
@@ -268,7 +268,7 @@ mustExclude("privacy", privacy, "<style", "inline style block on privacy (blocke
 mustExclude("privacy", privacy, ' style="', "inline style attribute on privacy (blocked by the live CSP)");
 mustExclude("privacy", privacy, "Everything built during a pilot", "superseded ownership absolute");
 const privCanon = canonicalOf(privacy);
-if (privCanon && privCanon !== "https://quantumheronlabs.com/privacy/") errors.push(`privacy: unexpected canonical ${privCanon}`);
+if (privCanon !== "https://quantumheronlabs.com/privacy/") errors.push(`privacy: unexpected canonical ${privCanon}`);
 
 // ------------------------------------------------- palmetteaux case study
 // SCOPED PRICING EXCEPTION, by the owner's direction for this page only:
@@ -399,10 +399,44 @@ for (const m of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
   if (m[1] < "2026-12-10") errors.push(`sitemap: stale lastmod ${m[1]} (predates the institutional restructure)`);
 }
 
+
+// All canonical public pages must carry matching social metadata, a real
+// 1200x630 local image, and shared navigation. Privacy/legacy case study
+// are first-class public pages even though their layout differs.
+const canonicalPublic = [...PAGES.map(([label,file,canonical]) => [label,file,canonical]),
+  ["privacy","privacy/index.html","https://quantumheronlabs.com/privacy/"],
+  ["palmetteaux","contracting/palmetteaux-estimator/index.html","https://quantumheronlabs.com/contracting/palmetteaux-estimator/"]];
+const cardPath = "assets/brand/qhl-social-20261224.png";
+const cardUrl = "https://quantumheronlabs.com/" + cardPath;
+try {
+  const card = await readFile(path.join(root,cardPath));
+  if (!card.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])) || card.readUInt32BE(16)!==1200 || card.readUInt32BE(20)!==630) errors.push("social card must be a 1200×630 PNG");
+} catch (e) { errors.push("missing or malformed social card: " + e.message); }
+for (const [label,file,canonical] of canonicalPublic) {
+  const page = await load(file);
+  const value = (attr,key) => {
+    const matches = [...page.matchAll(new RegExp('<meta '+attr+'="'+key+'" content="([^"]+)"','g'))];
+    if (matches.length !== 1) errors.push(label+": expected one "+key);
+    return matches[0]?.[1];
+  };
+  const og = value("property","og:title"), desc = value("property","og:description");
+  if (canonicalOf(page)!==canonical || value("property","og:url")!==canonical) errors.push(label+": social canonical mismatch");
+  if (value("property","og:image")!==cardUrl || value("name","twitter:image")!==cardUrl) errors.push(label+": missing social image");
+  if (value("property","og:image:width")!=="1200" || value("property","og:image:height")!=="630") errors.push(label+": social dimensions mismatch");
+  value("property","og:image:alt");
+  if (value("name","twitter:card")!=="summary_large_image" || value("name","twitter:title")!==og || value("name","twitter:description")!==desc) errors.push(label+": Twitter metadata diverges");
+  for (const tag of ["Build","Community","Learn","Research"]) mustInclude(label,page,"%5B"+tag+"%5D","canonical contact tag "+tag);
+  mustInclude(label,page,"data-pillnav","shared pill navigation");
+  mustInclude(label,page,"data-contact-modal","shared contact modal");
+  mustInclude(label,page,'href="https://github.com/QuantumHeronLabs"',"verified GitHub profile link");
+  for (const risk of [/kindergarten/i,/living-room TV/i,/primary caregiver/i,/two (kids|children)/i,/drive to a park/i,/intelligence as a household utility/i]) if (risk.test(page)) errors.push(label+": private-life detail in public copy");
+  mustExclude(label,page,"/contracting/#pilot","stale pilot anchor");
+}
+
 if (errors.length) {
   console.error("Site validation failed:");
   errors.forEach((error) => console.error(`- ${error}`));
   process.exit(1);
 }
 await import("./test-accountability-demo.mjs");
-console.log("Validated the institutional site: 13 primary pages (identity, canonical, H1, asset versions), Build offers and inquiry paths, sample audit, accountability demonstration, evidence record, redirects, privacy, Palmetteaux case study, Dockerfile serve allowlist, nginx routing contract, and sitemap.");
+console.log("Validated the institutional site: 15 canonical pages (identity, social metadata, navigation, privacy; primary H1 and asset versions), Build offers and inquiry paths, sample audit, accountability demonstration, evidence record, redirects, privacy, Palmetteaux case study, Dockerfile serve allowlist, nginx routing contract, and sitemap.");
