@@ -47,7 +47,18 @@ svg { display: block; }
 .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 11px; color: var(--ink); background: var(--paper); overflow: hidden; }
 .brand-mark img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .brand > span:last-child { display: grid; line-height: 1; }
-.brand strong { font-family: var(--mono); font-size: 15px; letter-spacing: .16em; }
+/* Quiet Precision: self-hosted Raleway, with the existing Heron Gold accent. */
+@font-face {
+  font-family: "Raleway";
+  src: url("assets/brand/raleway-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.brand strong { font-family: "Raleway", var(--sans); font-size: clamp(16px, 4.3vw, 20px); font-weight: 400; letter-spacing: .005em; white-space: nowrap; }
+.brand-accent { color: var(--lime); }
+.site-header .brand-mark { flex: 0 0 42px; }
+.site-header .menu-button { flex-shrink: 0; }
 .brand small { margin-top: 5px; color: var(--ink-mute); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
 .site-nav { display: flex; align-items: center; gap: clamp(20px, 2.8vw, 44px); font-size: 13px; font-weight: 650; }
 .site-nav > a:not(.nav-cta) { position: relative; }
