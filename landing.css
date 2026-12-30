@@ -58,7 +58,7 @@
 .pilot-brief h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.4vw, 32px); }
 .pilot-brief .brief-intro { margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
 .pilot-brief label { font-size: 13px; font-weight: 700; margin-top: 8px; }
-.pilot-brief input, .pilot-brief textarea { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--line); background: var(--paper-deep); color: var(--ink); font: inherit; font-size: 14px; }
+.pilot-brief input, .pilot-brief textarea { width: 100%; min-height: 48px; box-sizing: border-box; padding: 12px; border: 1px solid var(--line); background: var(--paper-deep); color: var(--ink); font: inherit; font-size: 14px; }
 .pilot-brief button { justify-self: start; margin-top: 12px; cursor: pointer; }
 .pilot-brief .brief-alt { margin: 6px 0 0; font-size: 13px; color: var(--ink-mute); }
 .pilot-brief .brief-alt a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

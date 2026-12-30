@@ -22,7 +22,7 @@ const errors = [];
 
 const ASSET_VERSIONS = {
   "styles.css": "20261230b",
-  "landing.css": "20261230a",
+  "landing.css": "20261230b",
   "border-beam.css": "20261115a",
   "script.js": "20261230a",
   "heron-mascot.js": "20260720d",
