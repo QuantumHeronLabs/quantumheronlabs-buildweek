@@ -21,7 +21,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 
 const ASSET_VERSIONS = {
-  "styles.css": "20261211b",
+  "styles.css": "20261230a",
   "landing.css": "20261203a",
   "border-beam.css": "20261115a",
   "script.js": "20261211a",
@@ -315,6 +315,7 @@ for (const file of [
   "styles.css", "landing.css", "border-beam.css", "script.js", "heron-mascot.js", "heron-particles.js",
   "manifest.webmanifest", "robots.txt", "sitemap.xml", "favicon.png",
   "assets/brand/quantum-heron.png", "assets/brand/heron-og-20260719.png", "assets/qhl-v2.css",
+  "assets/brand/raleway-regular.ttf", "assets/brand/raleway-OFL.txt",
   "privacy/index.html", "privacy/privacy.css",
   "index.html", "build/index.html", "build/sample-audit/index.html", "systems/index.html",
   "build/accountability-demo/index.html", "build/accountability-demo/demo.css",
