@@ -140,26 +140,28 @@
    pill that opens the contact modal. Replaces the header menu on the
    landing page; present on every door page. */
 body.has-pillnav { padding-bottom: 96px; }
-.pillnav { position: fixed; z-index: 120; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 20px); overflow-x: auto; padding: 7px; background: rgba(16,25,30,.92); border: 1px solid var(--line); border-radius: 999px; backdrop-filter: blur(14px); box-shadow: 0 12px 34px rgba(0,0,0,.45); scrollbar-width: none; }
-.pillnav::-webkit-scrollbar { display: none; }
-.pillnav .pill { flex: 0 0 auto; padding: 10px 16px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--ink-soft); font-size: 13px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.pillnav { position: fixed; z-index: 120; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 20px); overflow-x: auto; padding: 7px; background: rgba(16,25,30,.92); border: 1px solid var(--line); border-radius: 999px; backdrop-filter: blur(14px); box-shadow: 0 12px 34px rgba(0,0,0,.45); scrollbar-width: thin; scrollbar-color: var(--ink-mute) transparent; scroll-padding-inline: 8px; }
+.pillnav::-webkit-scrollbar { height: 6px; }
+.pillnav::-webkit-scrollbar-thumb { background: var(--ink-mute); border-radius: 3px; }
+.pillnav .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; flex: 0 0 auto; padding: 10px 16px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--ink-soft); font-size: 13px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
 .pillnav .pill:hover { color: var(--ink); border-color: var(--line); }
 .pillnav .pill.is-active, .pillnav .pill[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .pillnav .pill-contact { background: var(--lime); color: var(--on-accent); border-color: var(--lime); }
 .pillnav .pill-contact:hover { background: #ece8d8; color: var(--on-accent); }
 
 /* Contact modal (native <dialog>: Esc and backdrop close are free). */
-.contact-modal { border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 0; width: min(620px, calc(100vw - 32px)); box-shadow: 24px 24px 0 var(--deep); }
+.contact-modal { border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 0; width: min(620px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; box-shadow: 24px 24px 0 var(--deep); }
 .contact-modal::backdrop { background: rgba(11,18,22,.72); backdrop-filter: blur(3px); }
 .contact-card { position: relative; padding: clamp(26px, 4vw, 44px); }
 .contact-card h2 { margin: 12px 0 14px; font-family: var(--serif); font-size: clamp(32px, 4vw, 46px); font-weight: 400; line-height: 1; }
 .contact-card h2 em { color: var(--orange); }
 .contact-email { margin: 0 0 12px; font-size: clamp(19px, 2.4vw, 25px); font-weight: 750; }
-.contact-email a { text-decoration: underline; text-underline-offset: 4px; }
+.contact-email a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; overflow-wrap: anywhere; max-width: 100%; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 380px) { .contact-email { font-size: clamp(15px, 4.5vw, 17px); } }
 .contact-note { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
 .contact-tags { display: grid; gap: 10px; margin-top: 24px; }
 .contact-tags .button { min-width: 0; }
-.contact-close { position: absolute; top: 10px; right: 14px; width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink-soft); font-size: 26px; line-height: 1; cursor: pointer; }
+.contact-close { position: absolute; top: 10px; right: 14px; width: 48px; height: 48px; border: 0; background: transparent; color: var(--ink-soft); font-size: 26px; line-height: 1; cursor: pointer; }
 .contact-close:hover { color: var(--ink); }
 @media (max-width: 560px) {
   .pillnav { gap: 2px; padding: 5px; }

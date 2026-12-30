@@ -2,17 +2,24 @@ const menuButton = document.querySelector('[data-menu-button]');
 const nav = document.querySelector('[data-nav]');
 const header = document.querySelector('[data-header]');
 
+function setMenuOpen(open) {
+  menuButton?.setAttribute('aria-expanded', String(open));
+  const label = menuButton?.querySelector('.sr-only');
+  if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+  nav?.classList.toggle('is-open', open);
+}
 menuButton?.addEventListener('click', () => {
-  const open = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!open));
-  nav?.classList.toggle('is-open', !open);
+  setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
 });
-
 nav?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    menuButton?.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('is-open');
-  });
+  link.addEventListener('click', () => setMenuOpen(false));
+});
+header?.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+    event.preventDefault();
+    setMenuOpen(false);
+    menuButton.focus();
+  }
 });
 
 let lastScroll = 0;
@@ -278,6 +285,20 @@ if (contactModal) {
     btn.addEventListener('click', () => contactModal.showModal());
   });
   contactModal.querySelector('[data-contact-close]')?.addEventListener('click', () => contactModal.close());
+  // Native modal makes the background inert; explicit edge wrapping keeps a
+  // keyboard-only visitor in this task across repeated Tab/Shift+Tab cycles.
+  contactModal.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || !contactModal.open) return;
+    const stops = [...contactModal.querySelectorAll('button:not([disabled]), a[href]')]
+      .filter(el => el.getClientRects().length > 0);
+    if (!stops.length) return;
+    const active = document.activeElement;
+    if (event.shiftKey && active === stops[0]) {
+      event.preventDefault(); stops.at(-1).focus();
+    } else if (!event.shiftKey && active === stops.at(-1)) {
+      event.preventDefault(); stops[0].focus();
+    }
+  });
   // While the Contact modal is open, the companion raises a wing
   // (hand-up / awaiting_approval). Esc, backdrop, and x all funnel
   // through the dialog's close event, which returns the companion to

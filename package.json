@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "lint": "node --check script.js && node --check heron-mascot.js && node --check heron-particles.js && node scripts/validate-site.mjs",
-    "test": "node scripts/validate-site.mjs"
+    "test": "node scripts/validate-site.mjs",
+    "test:accessibility": "node scripts/test-site-accessibility.mjs"
   }
 }
