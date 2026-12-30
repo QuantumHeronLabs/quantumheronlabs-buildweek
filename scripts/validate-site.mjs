@@ -21,13 +21,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 
 const ASSET_VERSIONS = {
-  "styles.css": "20261230a",
-  "landing.css": "20261203a",
+  "styles.css": "20261230b",
+  "landing.css": "20261230a",
   "border-beam.css": "20261115a",
-  "script.js": "20261211a",
+  "script.js": "20261230a",
   "heron-mascot.js": "20260720d",
   "heron-particles.js": "20261110c",
-  "qhl-v2.css": "20261211a",
+  "qhl-v2.css": "20261230a",
   "privacy.css": "20261110c",
 };
 
