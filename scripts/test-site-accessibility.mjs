@@ -69,6 +69,12 @@ try{
           ['2','2 live estimator demonstrations','work/#palmetteaux'],
           ['908','908 recorded study attempts','work/#heron-learning']]);
       }
+      if(route==='/build/'){
+        await usable(page.locator('.pilot-brief input,.pilot-brief textarea,.pilot-brief button'),prefix+' pilot form');
+        assert.equal(await page.getByRole('textbox',{name:'Who uses it?'}).count(),1);
+        await page.getByRole('textbox',{name:'Who uses it?'}).focus();
+        assert.ok(await page.locator('#brief-users').evaluate(e=>e===document.activeElement));
+      }
       // Horizontal pill navigation must reach both ends despite narrow screens.
       for(const el of [page.locator('.pillnav .pill').first(),page.locator('.pillnav .pill').last()]){
         await el.focus();
